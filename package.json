@@ -20,6 +20,9 @@
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.2.1",
-    "google-auth-library": "^11.0.0"
+    "google-auth-library": "^11.0.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
   }
 }

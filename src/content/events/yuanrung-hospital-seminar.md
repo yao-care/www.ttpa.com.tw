@@ -18,9 +18,11 @@ contactEmail: "ttpa2014@gmail.com"
 image: "img/event-yuanrung-seminar.jpg"
 featured: true
 sourceSlug: "22-event-yuanrung"
----
 
-**標籤**：限定名額免費報名｜實體課程｜限額 70 名
+# 2026-08-09：同 ai-workshop-taichung-tzuchi——原站畫面沒有「標籤」二字，只有一顆膠囊標籤。
+# 本頁正文下方已有原站的主辦／協辦單位表格，故不另外掛 organizers 欄位，避免同一份資訊出現兩次。
+heroBadge: "限定名額免費報名｜實體課程｜限額 70 名"
+---
 
 聚焦臨床現場實務需求，探索醫療資訊與數位轉型的挑戰。邀請專家解析政策趨勢、系統整合與 AI 應用，提升跨專業協作效能。
 

@@ -27,11 +27,19 @@
 
 全站文案**逐字轉錄自協會原有 Google Sites 站**（<https://sites.google.com/view/ttpas13/>），擷取檔在 `.source/`（19 頁，未進 git，見 `.gitignore`）：
 
+> ⚠️ **`.source/*.md` 是原站的「結構描述」，不是原站的「原文」**（2026-08-09 由協會回饋「QR 沒呈現、排版抓不到重點」追出的成因）。
+> 原站 4 個活動子頁其實是嵌在 Google Sites 裡的自建 HTML landing page（Tailwind + Font Awesome + AOS），擷取時把設計元素記成了文字說明：
+> `**報名區塊**：`、`按鈕「報名 8/22 二部曲」→ https://…`、`QR Code（img alt="…", src: …）`、`| 場次 | 狀態 | 內容 | 報名 |`。
+> 建站首版把這些**描述**逐字轉錄成正文，於是頁面上印出一堆原站畫面從來沒有的字，QR 也只剩一句話。
+> **「逐字轉錄」的對象是原站的可見文字，不是擷取檔的行**——遇到 `.source` 裡出現 `按鈕`／`img alt=`／`區塊`／`（… disabled）` 這類字樣，那是描述，要還原成元件，不是照抄。
+> 舊站到 2026-08-09 仍在線且原始 HTML 可直接取回（`curl` 該子頁 → `html.unescape` 兩次即得完整 Tailwind 標記），要比對時回去抓，不要只信 `.source`。
+
 - **不得自行發明、潤飾、摘要或補充文案**。原站沒有的資訊（例如協會地址）就留白並標註，不要生。
 - 原站自身的瑕疵照抄不修：章程第 21 條子項缺「五」、章程頁 h1 寫「組織章程」但導覽叫「協會章程」、最新消息有一則連到從未存在的子頁（死連結，新站未複製該按鈕）。
 - 民國年照原文保留，不換算西元。
 - 集合 md 的 frontmatter 掛 `sourceVerbatim: true` 可豁免 AI 腔守門——**只准用於逐字轉錄**，新寫的文案掛這個旗標等於自廢守門。狀態欄位（`status`）這類「新站自行判斷」的值不算轉錄，要在檔內註明依據。
-- 圖片一律自託管於 `public/img/`（29 張，含 7 張需用 Playwright 攔 response 才拿得到的 Google Sites 代理圖），**不要引入外連圖片**。
+- 圖片一律自託管於 `public/img/`（含數張需用 Playwright 攔 response 才拿得到的 Google Sites 代理圖），**不要引入外連圖片**。現況張數查法：`ls public/img | wc -l`。
+- **報名 QR 由 `scripts/gen-qr.mjs` 產生，不要手動換圖也不要外連**。原站是即時外連 `api.qrserver.com`，違反上一條；本站以同一報名網址在本地產生，腳本產完會自動解碼回驗，`--check` 可單獨驗證。報名網址若變更，改腳本裡的 `TARGETS` 再重跑（那裡是單一真實來源）。
 
 `src/content/` 三個集合：`events`（4 場活動）、`courses`（2 門課）、`announcements`（手動公告）。`/news/` 是混合式：自動列出 `featured` 的活動與課程，加上 announcements，依日期合併排序。已結束的活動與課程保留並標「✅ 已結束」徽章。
 

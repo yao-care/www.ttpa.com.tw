@@ -16,26 +16,52 @@ registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSebNvAixSpqjfn1wiaeK
 image: "img/event-ai-pharma-tech.jpg"
 featured: true
 sourceSlug: "23-event-ai-platform"
+
+# 以下區塊 2026-08-09 由正文的「描述式轉錄」還原為原站真正的版面結構。
+# 文字皆取自 2026-08-09 重抓的原站內嵌 HTML，未改寫。
+heroBadge: "需求與技術的橋樑 · 探索 AI 趨勢與實務落地"
+announcement: "【延期通知】因颱風影響順延至 08/22 (六)！熱烈報名中（截止至 08/17）"
+registerHeading: "立即預留 8/22 二部曲席次"
+registerLede: "名額有限，請盡速完成線上報名。您可點擊按鈕或掃描下方 QR Code 進入報名表單。"
+sessions:
+  - phaseLabel: "首部曲 Phase 1"
+    title: "06/06 產業交流會暨實務研討會"
+    statusLabel: "[已結束]"
+    dateLabel: "06 月 06 日 (六)"
+    venue: "員榮醫院員生院區"
+    address: "510彰化縣員林市莒光路359號"
+    disabledText: "活動已圓滿結束"
+  - phaseLabel: "二部曲 Phase 2"
+    title: "08/22 智慧營運與科技輔具培訓"
+    statusLabel: "[二部曲]"
+    dateLabel: "08 月 22 日 (六)"
+    venue: "中山醫學大學附設醫院"
+    address: "台中市南區建國北路一段110號"
+    # QR 自託管：原站是外連 api.qrserver.com 即時產生，內容即下方報名網址。
+    # 圖檔由 scripts/gen-qr.mjs 以同一網址產生並解碼驗證，掃描結果與原站相同。
+    qrImage: "img/qr-ai-platform-0822.png"
+    qrAlt: "08/22 報名 QR Code"
+    deadline: "報名截止：08/17 (一)"
+    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSebNvAixSpqjfn1wiaeKQ-HAtnmbUgSqwJQgAvi7hPvWr-BbQ/viewform"
+    registrationText: "報名 8/22 二部曲"
+partnersHeading: "推動智慧照護 跨界強強聯手"
+organizers:
+  - name: "臺灣遠距藥事照護協會"
+    logo: "logo.png"
+  - name: "社團法人臺灣社區藥學會"
+    logo: "img/partner-pharmacist-assoc.png"
+coOrganizers:
+  - name: "員生醫院"
+    logo: "img/partner-yuansheng.png"
+  - name: "中山醫學大學附設醫院"
+    logo: "img/partner-chushan.jpg"
+  - name: "CNUP"
+    logo: "img/partner-cnup.png"
 ---
 
 ## AI 智慧社區藥局經營　交流會 暨 實務研討會
 
-**強打公告**：【延期通知】因颱風影響順延至 08/22 (六)！熱烈報名中（截止至 08/17）
-
 從痛點對接、技術展示到軟體實作教學，帶您全面掌握社區藥局與基層醫療鏈的數位轉型解方。
-
-**報名區塊**：立即預留 8/22 二部曲席次。名額有限，請盡速完成線上報名。您可點擊按鈕或掃描 QR Code 進入報名表單。
-
-| 場次 | 狀態 | 內容 | 報名 |
-|---|---|---|---|
-| 首部曲 Phase 1 | 已圓滿結束（按鈕停用） | 06/06 產業交流會暨實務研討會 | 活動已圓滿結束 |
-| 二部曲 Phase 2 | 熱烈報名中 | 08/22 智慧營運與科技輔具培訓 | [報名 8/22 二部曲](https://docs.google.com/forms/d/e/1FAIpQLSebNvAixSpqjfn1wiaeKQ-HAtnmbUgSqwJQgAvi7hPvWr-BbQ/viewform)（報名截止：08/17 (一)） |
-
-## 公信力展示　推動智慧照護 跨界強強聯手
-
-**主辦單位**：臺灣遠距藥事照護協會、社團法人臺灣社區藥學會
-
-**協辦單位**：員生醫院、中山醫學大學附設醫院、CNUP
 
 ## 連續性活動時間軸（AI 智慧社區藥局經營轉型 系列活動）
 

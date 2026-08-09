@@ -36,6 +36,40 @@ const events = defineCollection({
     image: z.string().optional(), // 首圖/海報
     featured: z.boolean().default(false), // true 才會被 /news/ 混合列表撈出
     sourceSlug: z.string(), // 對照 .source 檔名，供追溯，如 "21-event-ai-highschool"
+
+    // ── 以下欄位 2026-08-09 新增（協會回饋：QR 沒呈現、排版抓不到重點）───────────────
+    // 成因：.source/*.md 是原站的「結構描述」而非原文，建站時把描述逐字轉錄成正文，
+    // 於是原站的按鈕/QR/卡片變成「**報名區塊**：」「按鈕「X」→ URL」這類字句印在頁面上。
+    // 這批欄位對應原站內嵌 HTML 真正存在的區塊（2026-08-09 重新抓 sites.google.com
+    // 還原原始 Tailwind 標記後逐一比對），不是新發明的資訊。
+    heroBadge: z.string().optional(), // 原站 hero 上方的膠囊標籤文字
+    announcement: z.string().optional(), // 原站 hero 的「強打公告」橫幅（如延期通知）
+    // 場次卡：原站把多場次做成並排卡片（如首部曲已結束／二部曲報名中）。
+    // 單場次活動不需要此欄位，沿用 dateLabel/location/registrationLink 即可。
+    sessions: z
+      .array(
+        z.object({
+          phaseLabel: z.string().optional(), // 如「首部曲 Phase 1」
+          title: z.string().optional(), // 如「06/06 產業交流會暨實務研討會」
+          dateLabel: z.string().optional(), // 如「06 月 06 日 (六)」
+          statusLabel: z.string().optional(), // 如「[已結束]」「[二部曲]」
+          venue: z.string().optional(), // 場地名
+          address: z.string().optional(), // 地址（原站與場地名分兩行）
+          registrationLink: z.string().url().optional(),
+          registrationText: z.string().optional(), // 按鈕文字，如「報名 8/22 二部曲」
+          disabledText: z.string().optional(), // 已結束場次的停用按鈕文字
+          deadline: z.string().optional(), // 如「報名截止：08/17 (一)」
+          qrImage: z.string().optional(), // 自製 QR（見 scripts/gen-qr.mjs）
+          qrAlt: z.string().optional(),
+        }),
+      )
+      .optional(),
+    registerHeading: z.string().optional(), // 報名區標題，如「立即預留 8/22 二部曲席次」
+    registerLede: z.string().optional(), // 報名區說明句
+    // 主辦／協辦單位：原站以 logo 列呈現，logo 一律自託管於 public/img/
+    partnersHeading: z.string().optional(),
+    organizers: z.array(z.object({ name: z.string(), logo: z.string().optional() })).optional(),
+    coOrganizers: z.array(z.object({ name: z.string(), logo: z.string().optional() })).optional(),
   }),
 });
 

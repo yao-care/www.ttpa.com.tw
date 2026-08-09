@@ -18,9 +18,11 @@ contactEmail: "ttpa2014@gmail.com"
 image: "img/event-ai-workshop-tzuchi.jpg"
 featured: true
 sourceSlug: "21-event-ai-highschool"
----
 
-**標籤**：【初階課程】台中慈濟醫院場 熱烈招生中
+# 2026-08-09：原正文的「**標籤**：」是擷取時加的描述字（原站畫面上沒有「標籤」二字，
+# 只有一顆膠囊標籤寫著下面這句），改用 heroBadge 還原成標籤樣式。
+heroBadge: "【初階課程】台中慈濟醫院場 熱烈招生中"
+---
 
 ## 賦能醫療專業　掌握 AI 在醫藥的實務應用
 

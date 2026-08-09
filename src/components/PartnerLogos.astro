@@ -1,0 +1,98 @@
+---
+// 主辦／協辦單位 logo 列（原站「推動智慧照護 跨界強強聯手」公信力區塊）。
+// 原站是外連 Google Drawings 圖，本站一律自託管於 public/img/（見 CLAUDE.md 內容規範）。
+interface Partner {
+  name: string;
+  logo?: string;
+}
+
+interface Props {
+  heading?: string;
+  organizers?: Partner[];
+  coOrganizers?: Partner[];
+  base: string;
+}
+
+const { heading, organizers = [], coOrganizers = [], base } = Astro.props;
+const src = (p?: string) => (p ? (/^https?:\/\//.test(p) ? p : `${base}${p}`) : undefined);
+const groups = [
+  { label: '主辦單位', items: organizers },
+  { label: '協辦單位', items: coOrganizers },
+].filter((g) => g.items.length > 0);
+---
+
+{
+  groups.length > 0 && (
+    <section class="partners">
+      {heading && <h2>{heading}</h2>}
+      {groups.map((g) => (
+        <div class="group">
+          <h3>{g.label}</h3>
+          <ul>
+            {g.items.map((p) => (
+              <li>
+                {p.logo ? (
+                  <img src={src(p.logo)} alt={p.name} loading="lazy" />
+                ) : (
+                  <span class="name-only">{p.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<style>
+  .partners {
+    margin-block: 2.5rem;
+    padding: 1.75rem;
+    background: var(--color-brand-soft);
+    border-radius: 0.75rem;
+  }
+
+  .partners h2 {
+    margin: 0 0 1.25rem;
+    color: var(--color-primary-dark);
+  }
+
+  .group + .group {
+    margin-block-start: 1.5rem;
+  }
+
+  .group h3 {
+    margin: 0 0 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  img {
+    height: 3.5rem;
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+  }
+
+  .name-only {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>

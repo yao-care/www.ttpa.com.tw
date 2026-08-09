@@ -1,0 +1,250 @@
+---
+// 場次卡片（原站「立即預留 X 席次」報名區）。
+//
+// 原站（Google Sites 內嵌 Tailwind HTML）此區是並排卡片：每張含階段標籤、場次標題、
+// QR Code 圖、報名截止日，以及一顆報名按鈕；已結束的場次是停用態按鈕（cursor-not-allowed）。
+// 建站首版把這個結構「描述」成 Markdown 表格印在頁面上（見 content.config.ts 欄位註解），
+// 2026-08-09 依協會回饋改回卡片。文案全數取自原站，QR 改為自託管（scripts/gen-qr.mjs）。
+import type { ImageMetadata } from 'astro';
+
+interface Session {
+  phaseLabel?: string;
+  title?: string;
+  dateLabel?: string;
+  statusLabel?: string;
+  venue?: string;
+  address?: string;
+  registrationLink?: string;
+  registrationText?: string;
+  disabledText?: string;
+  deadline?: string;
+  qrImage?: string;
+  qrAlt?: string;
+}
+
+interface Props {
+  sessions: Session[];
+  heading?: string;
+  lede?: string;
+  base: string;
+}
+
+const { sessions, heading, lede, base } = Astro.props;
+const src = (p?: string) => (p ? (/^https?:\/\//.test(p) ? p : `${base}${p}`) : undefined);
+---
+
+<section class="sessions">
+  {heading && <h2>{heading}</h2>}
+  {lede && <p class="lede">{lede}</p>}
+
+  <div class="grid">
+    {
+      sessions.map((s) => (
+        <article class:list={['card', { 'is-closed': !s.registrationLink }]}>
+          {s.phaseLabel && <p class="phase">{s.phaseLabel}</p>}
+          {s.title && <h3>{s.title}</h3>}
+
+          {(s.dateLabel || s.venue || s.address) && (
+            <dl class="meta">
+              {s.dateLabel && (
+                <div>
+                  <dt>日期</dt>
+                  <dd>
+                    {s.statusLabel && <span class="status">{s.statusLabel}</span>}
+                    {s.dateLabel}
+                  </dd>
+                </div>
+              )}
+              {s.venue && (
+                <div>
+                  <dt>地點</dt>
+                  <dd>
+                    {s.venue}
+                    {s.address && <span class="addr">{s.address}</span>}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+
+          {s.qrImage && (
+            <figure class="qr">
+              <img src={src(s.qrImage)} alt={s.qrAlt ?? '報名 QR Code'} width="180" height="180" loading="lazy" />
+              <figcaption>掃描 QR Code 開啟報名表單</figcaption>
+            </figure>
+          )}
+
+          {s.deadline && <p class="deadline">{s.deadline}</p>}
+
+          {s.registrationLink ? (
+            <a class="btn" href={s.registrationLink} target="_blank" rel="noopener noreferrer">
+              {s.registrationText ?? '前往報名'}
+            </a>
+          ) : (
+            <p class="btn-disabled" aria-disabled="true">
+              {s.disabledText ?? '活動已結束'}
+            </p>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .sessions {
+    margin-block: 2rem;
+  }
+
+  .sessions h2 {
+    color: var(--color-primary-dark);
+    margin: 0 0 0.5rem;
+  }
+
+  .lede {
+    color: var(--color-ink-soft);
+    margin: 0 0 1.5rem;
+    max-width: 44rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* 報名中的場次加一條主色邊，對應原站把進行中場次做視覺強調（scale-105 + 藍底） */
+  .card:not(.is-closed) {
+    border-color: var(--color-brand);
+    border-block-start: 0.25rem solid var(--color-primary);
+  }
+
+  .card.is-closed {
+    background: var(--color-bg-light);
+  }
+
+  .phase {
+    margin: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+  }
+
+  .card.is-closed .phase {
+    color: var(--color-ink-soft);
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--color-primary-dark);
+  }
+
+  .card.is-closed h3 {
+    color: var(--color-ink-soft);
+  }
+
+  .meta {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .meta dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .meta dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+
+  .status {
+    display: inline-block;
+    margin-inline-end: 0.375rem;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-brand-soft);
+    color: var(--color-primary-dark);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .addr {
+    display: block;
+    color: var(--color-ink-muted);
+    font-size: var(--text-xs);
+  }
+
+  .qr {
+    margin: 0;
+    text-align: center;
+  }
+
+  .qr img {
+    width: 11.25rem;
+    height: 11.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-white);
+    padding: 0.5rem;
+  }
+
+  .qr figcaption {
+    margin-block-start: 0.375rem;
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .deadline {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .btn,
+  .btn-disabled {
+    display: block;
+    margin: 0;
+    margin-block-start: auto;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    text-align: center;
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .btn {
+    background: var(--color-accent);
+    color: var(--color-white);
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--color-accent-dark);
+    color: var(--color-white);
+  }
+
+  .btn-disabled {
+    background: var(--color-line);
+    color: var(--color-ink-soft);
+    cursor: not-allowed;
+  }
+</style>
