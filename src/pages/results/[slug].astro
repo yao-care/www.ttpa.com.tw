@@ -20,6 +20,7 @@ const {
   dateLabel,
   stage,
   stageLabel,
+  storyHeading,
   category,
   location,
   summary,
@@ -95,8 +96,8 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     <section class="story-section" aria-labelledby="story-title">
       <div class="container story-layout">
         <article class="story-main">
-          <p class="eyebrow">THE STORY</p>
-          <h2 id="story-title">從需求出發，把專業帶進現場</h2>
+          {!storyHeading && <p class="eyebrow">THE STORY</p>}
+          <h2 id="story-title">{storyHeading ?? '從需求出發，把專業帶進現場'}</h2>
           <div class="prose">
             <Content />
           </div>

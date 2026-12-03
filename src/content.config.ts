@@ -83,6 +83,7 @@ const results = defineCollection({
     date: z.coerce.date().optional(),
     stage: z.enum(['completed', 'ongoing', 'upcoming']),
     stageLabel: z.string(),
+    storyHeading: z.string().optional(),
     category: z.string(),
     location: z.string().optional(),
     summary: z.string(),
