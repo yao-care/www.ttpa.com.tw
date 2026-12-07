@@ -49,8 +49,7 @@ const services = [
   },
 ];
 
-// 首頁「近期實體活動與成果」直接連動 events 與 results 內容集合。
-// 線上課程位於 courses 集合，不會進入此區。
+// 首頁顯示精選實體活動與精選成果，成果可包含線上課程的回顧。
 const eventEntries = await getCollection('events');
 const resultEntries = await getCollection('results');
 const isClosedEvent = (status = '') => /(?:已結束|活動已結束|截止)/.test(status);
@@ -184,8 +183,8 @@ const homeSubpages = [
   <section class="gallery" aria-labelledby="activity-title">
     <div class="container">
       <p class="section-eyebrow section-eyebrow-centered">LATEST ACTIONS</p>
-      <h2 id="activity-title">近期實體活動與成果</h2>
-      <p class="section-lede">從場域實作、人才培訓到醫藥科技媒合，看見協會如何將專業轉化為現場行動。</p>
+      <h2 id="activity-title">近期活動與成果</h2>
+      <p class="section-lede">回顧協會近期的線上課程、實體活動與交流成果。</p>
       <div class="activity-grid">
         {
           activityHighlights.map((item) => (
@@ -568,6 +567,10 @@ const homeSubpages = [
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
+  }
+
+  .activity-card[href$="/results/medical-video-ai-training/"] .activity-image img {
+    object-position: center 10%;
   }
 
   .activity-status {
