@@ -21,6 +21,7 @@ gallery:
     caption: "「醫事影音 × AI」課程開場投影片"
     fit: "contain"
 sourceLink: "courses/2026-11-26-medical-video-ai/"
+featured: true
 ---
 
 TTPA 專注於醫療人員的 AI 人才培訓。隨著 AI 工具逐漸融入影像與影片製作，協會將影音創作列為未來培訓主題之一，讓醫療人員能依工作需要，選擇合適的方式與不同對象溝通。
