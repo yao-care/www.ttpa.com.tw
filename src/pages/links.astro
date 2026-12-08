@@ -10,6 +10,14 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 const asset = (path: string) => `${base}${path}`;
 const partners = (await getCollection('partners')).sort((a, b) => a.data.order - b.data.order);
 const instructors = (await getCollection('instructors')).sort((a, b) => a.data.order - b.data.order);
+const fullBleedPortraits = new Set(['liu-mengji', 'huang-xinyi', 'mao-zhimin', 'weng-shaoen', 'chen-yanti', 'chiu-changchih']);
+const facultyPortraitWidths = new Map([
+  ['huang-ziyan', '82%'],
+  ['luo-yang', '74%'],
+  ['tsai-hsiu-min', '71%'],
+  ['huang-pinrui', '76%'],
+  ['zhan-jinhe', '78%'],
+]);
 ---
 
 <BaseLayout
@@ -95,28 +103,43 @@ const instructors = (await getCollection('instructors')).sort((a, b) => a.data.o
 
         <div class="faculty-grid">
           {
-            instructors.map((instructor) => (
-              <a class="faculty-card" href={`${base}links/instructors/${instructor.id}/`}>
-                <div class="faculty-photo">
-                  <img
-                    src={asset(instructor.data.photo)}
-                    alt={instructor.data.photoAlt}
-                    width="800"
-                    height="800"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="faculty-copy">
-                  <span class="card-label">專業講師</span>
-                  <h3>{instructor.data.name}</h3>
-                  <p class="faculty-role">{instructor.data.role}</p>
-                  <ul class="specialty-list" aria-label={`${instructor.data.name}專長`}>
-                    {instructor.data.specialties.map((specialty) => <li>{specialty}</li>)}
-                  </ul>
-                  <span class="card-link">查看詳細資歷 <span aria-hidden="true">→</span></span>
-                </div>
-              </a>
-            ))
+            instructors.map((instructor) => {
+              const fullBleed = fullBleedPortraits.has(instructor.id);
+              const portraitWidth = facultyPortraitWidths.get(instructor.id);
+              return (
+                <a class="faculty-card" href={`${base}links/instructors/${instructor.id}/`}>
+                  <div
+                    class:list={['faculty-photo', {
+                      'faculty-photo-full': fullBleed,
+                      'faculty-photo-framed': portraitWidth,
+                      'faculty-photo-zoomed': instructor.id === 'chiu-changchih',
+                    }]}
+                    style={{ '--faculty-portrait-width': portraitWidth }}
+                  >
+                    {!fullBleed && (
+                      <img class="faculty-photo-backdrop" src={asset(instructor.data.photo)} alt="" loading="lazy" />
+                    )}
+                    <img
+                      class="faculty-portrait"
+                      src={asset(instructor.data.photo)}
+                      alt={instructor.data.photoAlt}
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="faculty-copy">
+                    <span class="card-label">專業講師</span>
+                    <h3>{instructor.data.name}</h3>
+                    <p class="faculty-role">{instructor.data.role}</p>
+                    <ul class="specialty-list" aria-label={`${instructor.data.name}專長`}>
+                      {instructor.data.specialties.map((specialty) => <li>{specialty}</li>)}
+                    </ul>
+                    <span class="card-link">查看詳細資歷 <span aria-hidden="true">→</span></span>
+                  </div>
+                </a>
+              );
+            })
           }
         </div>
       </div>
@@ -414,21 +437,54 @@ const instructors = (await getCollection('instructors')).sort((a, b) => a.data.o
   }
 
   .faculty-photo {
+    position: relative;
     overflow: hidden;
+    aspect-ratio: 1 / 1;
     background: var(--color-brand-tint);
   }
 
-  .faculty-photo img {
+  .faculty-photo-backdrop,
+  .faculty-portrait {
+    position: absolute;
     display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    transition: transform 0.35s ease;
   }
 
-  .faculty-card:hover .faculty-photo img,
-  .faculty-card:focus-visible .faculty-photo img {
-    transform: scale(1.025);
+  .faculty-photo-backdrop {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(1rem);
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+
+  .faculty-portrait {
+    inset: 5%;
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+  }
+
+  .faculty-photo-full .faculty-portrait {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .faculty-photo-framed .faculty-portrait {
+    inset: 0;
+    width: var(--faculty-portrait-width);
+    height: 100%;
+    margin-inline: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .faculty-photo-zoomed .faculty-portrait {
+    transform: scale(1.55);
+    transform-origin: center 90%;
   }
 
   .faculty-copy {
@@ -547,7 +603,6 @@ const instructors = (await getCollection('instructors')).sort((a, b) => a.data.o
   @media (prefers-reduced-motion: reduce) {
     .partner-card,
     .faculty-card,
-    .faculty-photo img,
     .button {
       transition: none;
     }
