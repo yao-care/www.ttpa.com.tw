@@ -1,6 +1,7 @@
 ---
 // 保留既有 /links/ 正式網址，將原「官方連結」升級為可擴充的合作夥伴與講師入口。
 import { getCollection } from 'astro:content';
+import FacultyPortrait from '../components/FacultyPortrait.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
@@ -10,14 +11,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 const asset = (path: string) => `${base}${path}`;
 const partners = (await getCollection('partners')).sort((a, b) => a.data.order - b.data.order);
 const instructors = (await getCollection('instructors')).sort((a, b) => a.data.order - b.data.order);
-const fullBleedPortraits = new Set(['liu-mengji', 'huang-xinyi', 'mao-zhimin', 'weng-shaoen', 'chen-yanti', 'chiu-changchih']);
-const facultyPortraitWidths = new Map([
-  ['huang-ziyan', '82%'],
-  ['luo-yang', '74%'],
-  ['tsai-hsiu-min', '71%'],
-  ['huang-pinrui', '76%'],
-  ['zhan-jinhe', '78%'],
-]);
+
 ---
 
 <BaseLayout
@@ -103,31 +97,9 @@ const facultyPortraitWidths = new Map([
 
         <div class="faculty-grid">
           {
-            instructors.map((instructor) => {
-              const fullBleed = fullBleedPortraits.has(instructor.id);
-              const portraitWidth = facultyPortraitWidths.get(instructor.id);
-              return (
+            instructors.map((instructor) => (
                 <a class="faculty-card" href={`${base}links/instructors/${instructor.id}/`}>
-                  <div
-                    class:list={['faculty-photo', {
-                      'faculty-photo-full': fullBleed,
-                      'faculty-photo-framed': portraitWidth,
-                      'faculty-photo-zoomed': instructor.id === 'chiu-changchih',
-                    }]}
-                    style={{ '--faculty-portrait-width': portraitWidth }}
-                  >
-                    {!fullBleed && (
-                      <img class="faculty-photo-backdrop" src={asset(instructor.data.photo)} alt="" loading="lazy" />
-                    )}
-                    <img
-                      class="faculty-portrait"
-                      src={asset(instructor.data.photo)}
-                      alt={instructor.data.photoAlt}
-                      width="800"
-                      height="800"
-                      loading="lazy"
-                    />
-                  </div>
+                  <FacultyPortrait id={instructor.id} src={asset(instructor.data.photo)} alt={instructor.data.photoAlt} />
                   <div class="faculty-copy">
                     <span class="card-label">專業講師</span>
                     <h3>{instructor.data.name}</h3>
@@ -138,8 +110,7 @@ const facultyPortraitWidths = new Map([
                     <span class="card-link">查看詳細資歷 <span aria-hidden="true">→</span></span>
                   </div>
                 </a>
-              );
-            })
+            ))
           }
         </div>
       </div>
@@ -434,57 +405,6 @@ const facultyPortraitWidths = new Map([
     display: flex;
     min-height: 100%;
     flex-direction: column;
-  }
-
-  .faculty-photo {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 1 / 1;
-    background: var(--color-brand-tint);
-  }
-
-  .faculty-photo-backdrop,
-  .faculty-portrait {
-    position: absolute;
-    display: block;
-  }
-
-  .faculty-photo-backdrop {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(1rem);
-    opacity: 0.5;
-    transform: scale(1.1);
-  }
-
-  .faculty-portrait {
-    inset: 5%;
-    width: 90%;
-    height: 90%;
-    object-fit: contain;
-  }
-
-  .faculty-photo-full .faculty-portrait {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .faculty-photo-framed .faculty-portrait {
-    inset: 0;
-    width: var(--faculty-portrait-width);
-    height: 100%;
-    margin-inline: auto;
-    object-fit: cover;
-    object-position: center top;
-  }
-
-  .faculty-photo-zoomed .faculty-portrait {
-    transform: scale(1.55);
-    transform-origin: center 90%;
   }
 
   .faculty-copy {

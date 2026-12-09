@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import FacultyPortrait from '../../../components/FacultyPortrait.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -28,7 +29,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       <div class="container profile-grid">
         <div class="profile-photo-wrap">
           <div class="profile-photo">
-            <img src={`${base}${photo}`} alt={photoAlt} width="900" height="900" />
+            <FacultyPortrait id={instructor.id} src={`${base}${photo}`} alt={photoAlt} loading="eager" />
           </div>
           <span class="photo-label">TTPA 專業講師</span>
         </div>
@@ -148,13 +149,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     border-radius: 2rem;
     background: var(--color-brand-tint);
     box-shadow: var(--shadow-card-hover);
-  }
-
-  .profile-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
   }
 
   .photo-label {

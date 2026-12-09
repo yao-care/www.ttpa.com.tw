@@ -1,0 +1,96 @@
+---
+interface Props {
+  id: string;
+  src: string;
+  alt: string;
+  loading?: "lazy" | "eager";
+}
+
+const { id, src, alt, loading = "lazy" } = Astro.props;
+
+const fullBleedPortraits = new Set(['liu-mengji', 'huang-xinyi', 'mao-zhimin', 'weng-shaoen', 'chen-yanti', 'chiu-changchih']);
+const facultyPortraitWidths = new Map([
+  ['huang-ziyan', '82%'],
+  ['luo-yang', '74%'],
+  ['tsai-hsiu-min', '71%'],
+  ['huang-pinrui', '76%'],
+  ['zhan-jinhe', '78%'],
+]);
+
+const fullBleed = fullBleedPortraits.has(id);
+const portraitWidth = facultyPortraitWidths.get(id);
+---
+
+<div
+  class:list={['faculty-photo', {
+    'faculty-photo-full': fullBleed,
+    'faculty-photo-framed': portraitWidth,
+    'faculty-photo-zoomed': id === 'chiu-changchih',
+  }]}
+  style={{ '--faculty-portrait-width': portraitWidth }}
+>
+  {!fullBleed && (
+    <img class="faculty-photo-backdrop" src={src} alt="" loading={loading} />
+  )}
+  <img
+    class="faculty-portrait"
+    src={src}
+    alt={alt}
+    width="800"
+    height="800"
+    loading={loading}
+  />
+</div>
+
+<style>
+  .faculty-photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--color-brand-tint);
+  }
+
+  .faculty-photo-backdrop,
+  .faculty-portrait {
+    position: absolute;
+    display: block;
+  }
+
+  .faculty-photo-backdrop {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(1rem);
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+
+  .faculty-portrait {
+    inset: 5%;
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+  }
+
+  .faculty-photo-full .faculty-portrait {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .faculty-photo-framed .faculty-portrait {
+    inset: 0;
+    width: var(--faculty-portrait-width);
+    height: 100%;
+    margin-inline: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .faculty-photo-zoomed .faculty-portrait {
+    transform: scale(1.55);
+    transform-origin: center 90%;
+  }
+</style>
