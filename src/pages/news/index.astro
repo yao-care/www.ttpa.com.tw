@@ -170,7 +170,7 @@ items.sort((a, b) => b.sortDate - a.sortDate);
         ) : (
           <ol class="news-feed" aria-label="最新消息，依日期由新到舊排列">
             {items.map((item) => (
-              <li class:list={['news-entry', { 'is-result': item.leadsToResult, 'is-poster': item.key === 'event-ai-workshop-hung-en-hospital' }]}>
+              <li class:list={['news-entry', { 'is-result': item.leadsToResult, 'is-poster': ['event-ai-workshop-hung-en-hospital', 'event-2027-ai-care-forum'].includes(item.key) }]}>
                 <time class="date-marker" datetime={item.dateIso}>
                   {item.displayDate}
                 </time>
