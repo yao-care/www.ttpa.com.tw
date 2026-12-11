@@ -23,6 +23,7 @@ const imageSrc = (path?: string) =>
 const allEvents = await getCollection('events');
 // 依原站導覽列順序排列（.source/20-events-index.md 導覽列列出順序）
 const order = [
+  '2027-ai-care-forum',
   'ai-workshop-hung-en-hospital',
   'ai-pharma-tech-matching',
   'ai-workshop-taichung-tzuchi',
@@ -53,7 +54,7 @@ const events = order
       <div class="events-grid">
         {
           events.map((event) => (
-            <a class:list={['event-card', { 'event-card-poster': event.id === 'ai-workshop-hung-en-hospital' }]} href={`${base}events/${event.id}/`}>
+            <a class:list={['event-card', { 'event-card-poster': event.id === 'ai-workshop-hung-en-hospital' || event.data.posters?.length > 0 }]} href={`${base}events/${event.id}/`}>
               {event.data.image && (
                 <img src={imageSrc(event.data.image)} alt={event.data.title} loading="lazy" width="320" height="200" />
               )}

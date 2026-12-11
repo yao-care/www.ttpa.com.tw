@@ -27,6 +27,8 @@ const {
   summary,
   registrationLink,
   registrationNote,
+  resourceLinks = [],
+  posters = [],
   contactName,
   contactPhone,
   contactEmail,
@@ -57,7 +59,7 @@ const bodyHasContactDetails = [contactPhone, contactEmail].some(
   ) : (
 <BaseLayout title={`${title}｜活動報名專區｜臺灣遠距藥事照護協會`} description={summary}>
   <header class="event-hero">
-    {imageSrc && <img class="event-hero-image" src={imageSrc} alt="" width="1600" height="900" />}
+    {imageSrc && posters.length === 0 && <img class="event-hero-image" src={imageSrc} alt="" width="1600" height="900" />}
     <div class="event-hero-overlay" aria-hidden="true"></div>
 
     <div class="container event-hero-inner">
@@ -105,6 +107,41 @@ const bodyHasContactDetails = [contactPhone, contactEmail].some(
       </div>
     </div>
   </header>
+
+  {posters.length > 0 && (
+    <section class="event-posters" aria-labelledby="event-posters-title">
+      <div class="container">
+        <h2 id="event-posters-title">活動海報</h2>
+        <p>點擊海報可另開完整原圖，放大查看講者介紹與活動議程。</p>
+        <div class="poster-grid">
+          {posters.map((poster) => (
+            <figure class="poster-card">
+              <a href={`${base}${poster.src}`} target="_blank" rel="noopener noreferrer" aria-label={`放大查看${poster.title}（另開新分頁）`}>
+                <img src={`${base}${poster.src}`} alt={poster.alt} width={poster.width} height={poster.height} loading="lazy" />
+              </a>
+              <figcaption>{poster.title}<span aria-hidden="true"> ↗</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {resourceLinks.length > 0 && (
+    <section class="event-resources" aria-labelledby="event-resources-title">
+      <div class="container">
+        <h2 id="event-resources-title">活動相關資訊與下載</h2>
+        <div class="resource-grid">
+          {resourceLinks.map((resource) => (
+            <a class="resource-card" href={resource.href} target="_blank" rel="noopener noreferrer">
+              <strong>{resource.title}<span aria-hidden="true"> ↗</span></strong>
+              <span>{resource.description}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {
     isAiPlatform && (
@@ -226,6 +263,49 @@ const bodyHasContactDetails = [contactPhone, contactEmail].some(
 }
 
 <style>
+  .event-posters { padding-block: 2.5rem; background: var(--color-bg-light); }
+  .event-posters h2 { color: var(--color-primary-dark); font-size: var(--text-xl); }
+  .event-posters p { color: var(--color-ink-soft); margin-bottom: 1.5rem; }
+  .poster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; align-items: start; }
+  .poster-card { margin: 0; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-white); box-shadow: var(--shadow-card); overflow: hidden; }
+  .poster-card a { display: block; }
+  .poster-card a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; }
+  .poster-card img { display: block; width: 100%; height: auto; }
+  .poster-card figcaption { padding: 1rem; color: var(--color-primary-dark); font-weight: 700; text-align: center; }
+
+  .event-resources {
+    padding-block: 2rem;
+    background: var(--color-bg-light);
+  }
+
+  .event-resources h2 {
+    margin: 0 0 1rem;
+    color: var(--color-primary-dark);
+    font-size: var(--text-lg);
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+
+  .resource-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+  }
+
+  .resource-card strong { color: var(--color-primary-dark); }
+  .resource-card > span { color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .resource-card:hover, .resource-card:focus-visible { border-color: var(--color-primary); }
+
   .event-hero {
     position: relative;
     isolation: isolate;

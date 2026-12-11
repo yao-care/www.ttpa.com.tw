@@ -30,10 +30,22 @@ const events = defineCollection({
     summary: z.string(), // 摘要文字，供列表卡片與 /news/ 混合列表用
     registrationLink: z.string().url().optional(), // 報名連結，如 21-event-ai-highschool.md:14
     registrationNote: z.string().optional(), // 無 registrationLink 時的說明文字（如僅限院內同仁報名之官方說法，見 A7）
+    resourceLinks: z.array(z.object({
+      title: z.string(),
+      description: z.string(),
+      href: z.string().url(),
+    })).default([]), // 活動官網、會員文件與相關申請入口
     contactName: z.string().optional(),
     contactPhone: z.string().optional(),
     contactEmail: z.string().optional(),
     image: z.string().optional(), // 首圖/海報
+    posters: z.array(z.object({
+      src: z.string(),
+      title: z.string(),
+      alt: z.string(),
+      width: z.number().positive(),
+      height: z.number().positive(),
+    })).default([]), // 完整比例海報，支援另開原圖
     featured: z.boolean().default(false), // 其他活動版位可使用；/news/ 改由 status 自動判斷
     sourceSlug: z.string(), // 對照 .source 檔名，供追溯，如 "21-event-ai-highschool"
   }),

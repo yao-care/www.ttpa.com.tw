@@ -67,6 +67,7 @@ const activityHighlights = [
         kind: '近期實體活動',
         status: featuredEvent.data.status ?? '活動資訊',
         tone: 'open',
+        isPoster: (featuredEvent.data.posters?.length ?? 0) > 0,
         title: featuredEvent.data.title,
         dateLabel: featuredEvent.data.dateLabel,
         summary: featuredEvent.data.summary,
@@ -80,6 +81,7 @@ const activityHighlights = [
     kind: result.data.category,
     status: result.data.stageLabel,
     tone: result.data.stage === 'ongoing' ? 'ongoing' : 'completed',
+    isPoster: false,
     title: result.data.title,
     dateLabel: result.data.dateLabel,
     summary: result.data.summary,
@@ -189,7 +191,7 @@ const homeSubpages = [
         {
           activityHighlights.map((item) => (
             <a class="activity-card" href={item.href}>
-              <div class="activity-image">
+              <div class:list={['activity-image', { 'activity-image-poster': item.isPoster }]}>
                 <img src={item.src} alt={item.alt} loading="lazy" width="720" height="480" />
                 <span class:list={['activity-status', `activity-status-${item.tone}`]}>{item.status}</span>
               </div>
@@ -571,6 +573,11 @@ const homeSubpages = [
 
   .activity-card[href$="/results/medical-video-ai-training/"] .activity-image img {
     object-position: center 10%;
+  }
+
+  .activity-image-poster img {
+    object-fit: contain;
+    background: var(--color-bg-light);
   }
 
   .activity-status {
