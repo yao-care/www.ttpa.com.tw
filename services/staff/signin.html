@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>內部人員用｜TTPA</title>
+ <style>
+ *{box-sizing:border-box}
+ body{font-family:"Microsoft JhengHei",system-ui,sans-serif;display:grid;min-height:100svh;margin:0;place-items:center;background:#eaf4fe;color:#15385f;padding:16px}
+ main{width:min(100%,430px);background:white;border:1px solid #d1e0ee;border-radius:22px;box-shadow:0 15px 60px #15385f14;padding:clamp(22px,6vw,40px)}
+ header{display:flex;gap:14px;align-items:center}
+ svg{padding:11px;width:50px;background:#eaf4fe;border-radius:14px}
+ h1{font-size:24px;margin:0}
+ form{margin:24px 0 0}
+ label{font-size:16px;display:block;font-weight:650}
+ input,button{padding:12px;font:inherit;border-radius:11px}
+ input{width:100%;border:1px solid #9caec2;letter-spacing:.15em;font-size:20px;padding-right:66px;background:transparent;color:inherit}
+ div{position:relative;margin-top:6px}
+ button{font-weight:700;cursor:pointer}
+ button[type=button]{position:absolute;right:3px;top:3px;color:#275fa8;border:0;background:transparent}
+ button[type=submit]{width:100%;color:white;background:#215998;border:0;margin-top:16px;min-height:50px}
+ button:hover{filter:brightness(.86)}
+ p{margin:10px 0 0;color:#b33322}p:empty{display:none}
+ footer{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:#546879;flex-wrap:wrap;font-size:14px;gap:10px}
+ a{color:#275fa8}
+ @media(prefers-color-scheme:dark){body{background:#0c1824;color:#e1edf6}main{background:#14293d;border-color:#34536e}a,button[type=button]{color:#a6d8ff}svg{background:#224464}p{color:#ffb2ad}footer{color:#c6d6df}}
+ </style>
+</head>
+<body>
+ <main>
+  <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 15v2"/></svg><h1>內部人員用</h1></header>
+  <form action="/login" method="post" autocomplete="off">
+   <label for="pass">內部密碼</label>
+   <div><input type="password" id="pass" name="password" autocomplete="off" required autofocus maxlength="160" aria-describedby="note"><button type="button" id="show" aria-pressed="false">顯示</button></div>
+   <p id="note" role="alert"><!-- MESSAGE --></p>
+   <button type="submit">確認進入 →</button>
+  </form>
+  <footer><a href="<!-- RETURN -->">← 返回合作夥伴</a><span>登入 30 分鐘後自動登出</span></footer>
+ </main>
+ <script>
+ const pass=document.getElementById('pass'),show=document.getElementById('show');
+ function reveal(flag){pass.type=flag?'text':'password';show.textContent=flag?'隱藏':'顯示';show.setAttribute('aria-pressed',String(flag))}
+ show.onclick=()=>{reveal(pass.type==='password');pass.focus()};
+ addEventListener('pageshow',()=>{reveal(false);pass.value=''});
+ </script>
+</body>
+</html>

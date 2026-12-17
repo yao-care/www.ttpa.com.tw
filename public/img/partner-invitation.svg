@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 288" preserveAspectRatio="xMidYMax meet" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="profile" x1="105" y1="68" x2="219" y2="281" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#f3fdfc"/></linearGradient>
+    <linearGradient id="bubble" x1="240" y1="175" x2="290" y2="249" gradientUnits="userSpaceOnUse"><stop stop-color="#20ad98"/><stop offset="1" stop-color="#027875"/></linearGradient>
+    <filter id="shade" x="-35%" y="-35%" width="180%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#226890" flood-opacity=".13"/></filter>
+  </defs>
+  <circle cx="180" cy="161" r="125" fill="#ffffff" fill-opacity=".32"/>
+  <circle cx="180" cy="161" r="111" stroke="#59adaf" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 7"/>
+  <g filter="url(#shade)" fill="url(#profile)">
+    <path d="M84 286c0-57 40-97 96-97s96 40 96 97v35H84z"/>
+    <circle cx="180" cy="124" r="54"/>
+  </g>
+  <g fill="#fff" opacity=".95"><path d="M287 52q2 16 17 18-15 2-17 18-2-16-17-18 15-2 17-18"/><circle cx="269" cy="35" r="4"/><circle cx="56" cy="207" r="5"/></g>
+  <g stroke="#238d96" stroke-width="3" stroke-linecap="round" opacity=".64"><path d="M61 78v16M53 86h16M91 47v9M86.5 51.5h9"/></g>
+  <g filter="url(#shade)">
+    <path d="M288 202c0 20-17 35-40 35-4 0-10-1-14-2l-15 8c-3 2-5-1-4-4l4-13c-7-6-11-14-11-24 0-20 18-35 40-35s40 15 40 35z" fill="url(#bubble)"/>
+    <path d="M248 188v28m-14-14h28" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

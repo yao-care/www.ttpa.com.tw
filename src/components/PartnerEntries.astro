@@ -1,0 +1,259 @@
+---
+interface Props { base: string }
+const { base } = Astro.props;
+// Only the public sign-in URL belongs here. The private service verifies the password.
+const staffUrl = import.meta.env.PUBLIC_TTPA_STAFF_URL?.trim();
+if (staffUrl) {
+  const endpoint = new URL(staffUrl);
+  if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) {
+    throw new Error('內部入口須為不含憑證、查詢字串與片段的 HTTPS 登入網址。');
+  }
+}
+---
+
+<div class="invitation-rail" id="work-with-us" role="group" aria-label="合作洽談與內部入口">
+  <a class="entry-card invite-card" id="open-contact" href={base + 'contact/'} data-inquire aria-haspopup="dialog" aria-controls="contact-dialog">
+    <span class="invitation-art" aria-hidden="true">
+      <img src={base + 'img/partner-invitation.svg'} alt="" width="360" height="288" loading="lazy" />
+    </span>
+    <span class="invite-copy">
+      <span class="invite-kind">合作邀請</span>
+      <span class="invite-head">有興趣，歡迎洽談</span>
+      <span class="invite-body">想分享您的專長、邀請講師，或和協會一起辦課？歡迎和我們聊聊。</span>
+      <span class="invite-action">洽談合作 <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+  <a id="open-staff" class="entry-card internal-card" href={staffUrl || base + 'contact/'} rel="noreferrer"
+    aria-controls={!staffUrl ? 'staff-dialog' : undefined} aria-haspopup={!staffUrl ? 'dialog' : undefined}>
+    <span class="badge-lock" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 15v2"/></svg></span>
+    <strong>內部人員用</strong>
+    <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </a>
+  {!staffUrl && (
+    <dialog class="links-pop" id="staff-dialog" aria-labelledby="staff-title">
+      <div class="pop-inner">
+        <button type="button" aria-label="關閉內部入口" class="pop-close" data-dismiss><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+        <h2 id="staff-title">內部人員用</h2>
+        <p>密碼入口尚未開放，請向秘書處確認啟用時間。</p>
+        <a class="pop-action" href={base + 'contact/'}>聯絡秘書處</a>
+      </div>
+    </dialog>
+  )}
+  <dialog class="links-pop" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="pop-inner">
+      <button type="button" aria-label="關閉合作洽談" class="pop-close" data-dismiss><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+      <div class="pop-eyebrow"><i aria-hidden="true"></i> 合作洽談中</div>
+      <h2 id="contact-title">和協會聊聊您的想法</h2>
+      <p class="pop-intro">想邀請講師、分享實務經驗或合辦課程，請告訴我們您的姓名、單位、合作主題與預計時間。</p>
+      <div class="contact-options">
+        <div class="qr-square"><img alt="臺灣遠距藥事照護協會官方 LINE 加好友 QR Code" width="180" height="180" src={base + "img/ttpa-line-qr.png"} loading="lazy" /></div>
+        <div class="line-access">
+          <h3>協會官方 LINE</h3>
+          <p>掃描 QR Code 加入好友，或直接用手機開啟 LINE。</p>
+          <a class="pop-action line-action" target="_blank" rel="noopener noreferrer" href="https://lin.ee/Qys4d7S">開啟 LINE <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+        </div>
+      </div>
+      <div class="secretariat">
+        <h3>聯絡協會秘書處</h3>
+        <p>詳細聯絡資訊與服務時間請見協會官網。</p>
+        <div class="contact-links">
+          <a class="site-contact" href={base + 'contact/'} target="_blank" rel="noopener noreferrer">官網聯絡我們 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+          <a href="mailto:ttpa2014@gmail.com?subject=TTPA%20合作洽談">ttpa2014@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  function bindDialog(id: string, selector: string) {
+    const modal = document.getElementById(id);
+    if (!(modal instanceof HTMLDialogElement) || !modal.showModal) return;
+    for (const entry of document.querySelectorAll<HTMLAnchorElement>(selector)) {
+      entry.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        modal.showModal();
+        modal.scrollTop = 0;
+      });
+    }
+    modal.querySelector('[data-dismiss]')?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+  }
+  bindDialog('contact-dialog', '[data-inquire]');
+  bindDialog('staff-dialog', '#open-staff[aria-controls]');
+</script>
+
+<style>
+.invitation-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    scroll-margin-top: 6.5rem;
+    color: var(--color-primary-dark);
+    text-align: left;
+  }
+  .entry-card {
+    display: flex;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .entry-card:is(:hover, :focus-visible) {
+    transform: translateY(-.25rem);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-primary);
+  }
+  .entry-card:focus-visible, .links-pop :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .invite-card {
+    background: var(--color-white);
+    flex-direction: column;
+    flex: 1;
+  }
+  .invitation-art {
+    position: relative;
+    flex: 1 1 auto;
+    aspect-ratio: 1.28;
+    min-height: 11rem;
+    background: linear-gradient(130deg, var(--color-brand-soft),
+      color-mix(in srgb, var(--color-accent) 22%, var(--color-white)), var(--color-brand-tint));
+  }
+  .invitation-art img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .invite-copy {
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .invite-kind { color: var(--color-accent); letter-spacing: .08em; }
+  .invite-head { margin: .5rem 0; font-size: var(--text-lg); line-height: 1.4; }
+  .invite-body { color: var(--color-ink-soft); font-weight: 400; line-height: 1.7; }
+  .invite-action { color: var(--color-primary); margin-top: 1rem; }
+  .internal-card {
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    font-size: var(--text-sm);
+    background: var(--color-primary-dark);
+    border-color: transparent;
+    color: var(--color-white);
+  }
+  .internal-card:hover { background: var(--color-primary); }
+  .badge-lock {
+    background: var(--color-white-a10);
+    border: 1px solid var(--color-white-a20);
+    border-radius: .85rem;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    aspect-ratio: 1;
+  }
+  .chevron { margin-left: auto; }
+  :global(body:has(.links-pop[open])) { overflow: hidden; }
+  .links-pop {
+    width: min(39rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-float);
+    color: var(--color-primary-dark);
+    background: var(--color-white);
+    font-size: var(--text-xs);
+    text-align: left;
+  }
+  .links-pop::backdrop { background: color-mix(in srgb, var(--color-primary-dark) 54%, transparent); backdrop-filter: blur(4px); }
+  .pop-inner { padding: 2rem; position: relative; }
+  .pop-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: inherit;
+    cursor: pointer;
+  }
+  .pop-close:hover { background: var(--color-brand-soft); }
+  .pop-eyebrow { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--color-accent); }
+  .pop-eyebrow i { width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; }
+  .links-pop h2 { font-size: var(--text-lg); margin: .9rem 0 .5rem; line-height: 1.4; }
+  .links-pop h3 { font-size: var(--text-sm); margin: 0 0 .35rem; line-height: 1.45; }
+  .links-pop p { margin: 0; color: var(--color-ink-soft); line-height: 1.65; }
+  .contact-options {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-accent) 7%, var(--color-white));
+    margin: 1.25rem 0;
+  }
+  .qr-square { background: var(--color-white); border-radius: .8rem; padding: .6rem; }
+  .qr-square img { width: 100%; height: auto; display: block; }
+  .links-pop a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    color: var(--color-primary);
+    font-weight: 650;
+  }
+  .links-pop .pop-action {
+    justify-content: center;
+    margin-top: .8rem;
+    padding: .6rem 1rem;
+    border-radius: .75rem;
+    background: var(--color-accent);
+    color: var(--color-white);
+    text-decoration: none;
+  }
+  .links-pop .pop-action:hover { background: var(--color-accent-dark); }
+  .line-action { width: 100%; }
+  .secretariat { border-top: 1px solid var(--color-line); padding-top: 1rem; }
+  .contact-links { display: flex; flex-wrap: wrap; column-gap: 1.3rem; margin-top: .4rem; }
+  .contact-links a { overflow-wrap: anywhere; }
+  @media (max-width: 48rem) {
+    .invitation-art { flex: none; aspect-ratio: 1.38; }
+    .invite-copy { padding: 1rem 1.25rem; }
+  }
+  @media (max-width: 33rem) {
+    .pop-inner { padding: 1.25rem; }
+    .contact-options { grid-template-columns: 1fr; gap: .7rem; text-align: center; padding: .9rem; }
+    .qr-square { width: min(11rem, 100%); margin: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry-card { transition: none; }
+    .entry-card:is(:hover, :focus-visible) { transform: none; }
+  }
+  @media print {
+    .internal-card, .links-pop { display: none; }
+  }
+</style>
