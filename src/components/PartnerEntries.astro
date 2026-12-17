@@ -1,14 +1,7 @@
 ---
 interface Props { base: string }
 const { base } = Astro.props;
-// Only the public sign-in URL belongs here. The private service verifies the password.
-const staffUrl = import.meta.env.PUBLIC_TTPA_STAFF_URL?.trim();
-if (staffUrl) {
-  const endpoint = new URL(staffUrl);
-  if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) {
-    throw new Error('內部入口須為不含憑證、查詢字串與片段的 HTTPS 登入網址。');
-  }
-}
+const boardPath = base + 'staff/board-36e9db623fd3053e';
 ---
 
 <div class="invitation-rail" id="work-with-us" role="group" aria-label="合作洽談與內部入口">
@@ -23,22 +16,32 @@ if (staffUrl) {
       <span class="invite-action">洽談合作 <span aria-hidden="true">→</span></span>
     </span>
   </a>
-  <a id="open-staff" class="entry-card internal-card" href={staffUrl || base + 'contact/'} rel="noreferrer"
-    aria-controls={!staffUrl ? 'staff-dialog' : undefined} aria-haspopup={!staffUrl ? 'dialog' : undefined}>
+  <button id="open-staff" class="entry-card internal-card" type="button"
+    aria-controls="staff-dialog" aria-haspopup="dialog">
     <span class="badge-lock" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 15v2"/></svg></span>
     <strong>內部人員用</strong>
     <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-  </a>
-  {!staffUrl && (
-    <dialog class="links-pop" id="staff-dialog" aria-labelledby="staff-title">
+  </button>
+    <dialog class="links-pop" id="staff-dialog" aria-labelledby="staff-title" data-board={boardPath}>
       <div class="pop-inner">
         <button type="button" aria-label="關閉內部入口" class="pop-close" data-dismiss><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
         <h2 id="staff-title">內部人員用</h2>
-        <p>密碼入口尚未開放，請向秘書處確認啟用時間。</p>
-        <a class="pop-action" href={base + 'contact/'}>聯絡秘書處</a>
+        <label for="staff-code">密碼</label>
+        <div class="password-line">
+          <input id="staff-code" type="password" inputmode="numeric" maxlength="4"
+            enterkeyhint="go" autocomplete="off" placeholder="請輸入 4 位數密碼"
+            aria-describedby="staff-note" spellcheck="false" autofocus />
+          <button type="button" id="staff-reveal" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+        </div>
+        <div id="staff-note" role="status" aria-live="polite"></div>
+        <button type="button" class="pop-action" id="staff-submit">確認進入</button>
+        <a class="staff-help" href={base + 'contact/'}>聯絡秘書處</a>
       </div>
     </dialog>
-  )}
+  <dialog id="staff-workspace" aria-label="內部人員用">
+    <div class="staff-tools"><span>內部人員用</span><button type="button" id="staff-exit">登出</button></div>
+    <iframe id="staff-frame" title="內部工作頁" referrerpolicy="no-referrer"></iframe>
+  </dialog>
   <dialog class="links-pop" id="contact-dialog" aria-labelledby="contact-title">
     <div class="pop-inner">
       <button type="button" aria-label="關閉合作洽談" class="pop-close" data-dismiss><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
@@ -66,10 +69,11 @@ if (staffUrl) {
 </div>
 
 <script>
+  import { setupStaff } from '../utils/staff-entry';
   function bindDialog(id: string, selector: string) {
     const modal = document.getElementById(id);
     if (!(modal instanceof HTMLDialogElement) || !modal.showModal) return;
-    for (const entry of document.querySelectorAll<HTMLAnchorElement>(selector)) {
+    for (const entry of document.querySelectorAll<HTMLElement>(selector)) {
       entry.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -83,7 +87,8 @@ if (staffUrl) {
     });
   }
   bindDialog('contact-dialog', '[data-inquire]');
-  bindDialog('staff-dialog', '#open-staff[aria-controls]');
+  bindDialog('staff-dialog', '#open-staff');
+  setupStaff();
 </script>
 
 <style>
@@ -148,6 +153,9 @@ if (staffUrl) {
   .invite-body { color: var(--color-ink-soft); font-weight: 400; line-height: 1.7; }
   .invite-action { color: var(--color-primary); margin-top: 1rem; }
   .internal-card {
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
     align-items: center;
     gap: 1rem;
     padding: 1rem 1.3rem;
@@ -168,6 +176,65 @@ if (staffUrl) {
   }
   .chevron { margin-left: auto; }
   :global(body:has(.links-pop[open])) { overflow: hidden; }
+  :global(body:has(#staff-workspace[open])) { overflow: hidden; }
+  #staff-dialog { width: min(27rem, calc(100vw - 2rem)); }
+  #staff-dialog h2 { margin: 0 2.25rem 1.6rem 0; }
+  #staff-dialog label { font-weight: 650; }
+  .password-line { position: relative; margin-top: .4rem; }
+  .password-line input {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid var(--color-primary-a60);
+    border-radius: .75rem;
+    padding: .85rem 5rem .85rem 1rem;
+    font: inherit;
+    color: inherit;
+    background: var(--color-white);
+    letter-spacing: .24em;
+  }
+  .password-line input::placeholder { letter-spacing: normal; }
+  #staff-reveal, #staff-submit, #staff-exit {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+    min-height: 2.75rem;
+  }
+  #staff-reveal {
+    position: absolute;
+    inset: .15rem .25rem .15rem auto;
+    background: transparent;
+    color: var(--color-primary);
+    padding-inline: .8rem;
+  }
+  #staff-note { margin-top: .5rem; font-size: var(--text-xs); line-height: 1.5; }
+  #staff-note:empty { margin: 0; }
+  #staff-submit { width: 100%; margin-top: 1.1rem; }
+  #staff-submit:disabled { cursor: wait; opacity: .75; }
+  .staff-help { margin-top: .5rem; }
+  #staff-workspace {
+    margin: 0;
+    inset: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    background: var(--color-white);
+  }
+  #staff-workspace[open] { display: flex; flex-direction: column; }
+  .staff-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .25rem 1rem;
+    font-size: var(--text-xs);
+    color: var(--color-white);
+    background: var(--color-primary-dark);
+  }
+  #staff-exit { background: var(--color-white-a10); color: inherit; border-radius: .5rem; padding-inline: 1rem; }
+  #staff-frame { border: none; width: 100%; flex: 1; min-height: 0; }
   .links-pop {
     width: min(39rem, calc(100vw - 1.5rem));
     max-width: none;
