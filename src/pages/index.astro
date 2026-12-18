@@ -49,22 +49,22 @@ const services = [
   },
 ];
 
-// 首頁顯示精選實體活動與精選成果，成果可包含線上課程的回顧。
+// 首頁顯示精選活動／工作坊合輯與精選成果，保留已上線的活動入口。
 const eventEntries = await getCollection('events');
 const resultEntries = await getCollection('results');
 const isClosedEvent = (status = '') => /(?:已結束|活動已結束|截止)/.test(status);
-const featuredEvent = eventEntries
+const featuredEvents = eventEntries
   .filter((event) => event.data.featured && !isClosedEvent(event.data.status))
-  .sort((a, b) => (a.data.date?.getTime() ?? Number.MAX_SAFE_INTEGER) - (b.data.date?.getTime() ?? Number.MAX_SAFE_INTEGER))[0];
+  .sort((a, b) => (a.data.date?.getTime() ?? Number.MAX_SAFE_INTEGER) - (b.data.date?.getTime() ?? Number.MAX_SAFE_INTEGER))
+  .slice(0, 2);
 const recentResults = resultEntries
   .filter((result) => result.data.featured)
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
-  .slice(0, featuredEvent ? 2 : 3);
+  .slice(0, featuredEvents.length ? 2 : 3);
 
 const activityHighlights = [
-  ...(featuredEvent
-    ? [{
-        kind: '近期實體活動',
+  ...featuredEvents.map((featuredEvent) => ({
+        kind: featuredEvent.data.category ?? '近期活動',
         status: featuredEvent.data.status ?? '活動資訊',
         tone: 'open',
         isPoster: (featuredEvent.data.posters?.length ?? 0) > 0,
@@ -75,8 +75,7 @@ const activityHighlights = [
         alt: featuredEvent.data.title,
         href: `${base}events/${featuredEvent.id}/`,
         cta: '查看活動詳情',
-      }]
-    : []),
+      })),
   ...recentResults.map((result) => ({
     kind: result.data.category,
     status: result.data.stageLabel,
@@ -187,7 +186,7 @@ const homeSubpages = [
       <p class="section-eyebrow section-eyebrow-centered">LATEST ACTIONS</p>
       <h2 id="activity-title">近期活動與成果</h2>
       <p class="section-lede">回顧協會近期的線上課程、實體活動與交流成果。</p>
-      <div class="activity-grid">
+      <div class:list={['activity-grid', { 'activity-grid-four': activityHighlights.length === 4 }]}>
         {
           activityHighlights.map((item) => (
             <a class="activity-card" href={item.href}>
@@ -835,6 +834,10 @@ const homeSubpages = [
 
     .activity-grid {
       grid-template-columns: repeat(3, 1fr);
+    }
+
+    .activity-grid-four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .more-grid {
