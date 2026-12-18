@@ -7,6 +7,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import AiPharmaPlatformPage from '../../components/AiPharmaPlatformPage.astro';
 import TzuchiWorkshopPage from '../../components/TzuchiWorkshopPage.astro';
 import HungEnWorkshopPage from '../../components/HungEnWorkshopPage.astro';
+import H1WorkshopsPage from '../../components/H1WorkshopsPage.astro';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -50,7 +51,9 @@ const bodyHasContactDetails = [contactPhone, contactEmail].some(
 ---
 
 {
-  isAiPlatform ? (
+  event.id === '2027-h1-ai-workshops' ? (
+    <H1WorkshopsPage event={event} />
+  ) : isAiPlatform ? (
     <AiPharmaPlatformPage event={event} />
   ) : isTzuchiWorkshop ? (
     <TzuchiWorkshopPage event={event} />
