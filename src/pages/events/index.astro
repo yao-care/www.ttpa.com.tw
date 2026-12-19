@@ -55,7 +55,7 @@ const events = order
       <div class="events-grid">
         {
           events.map((event) => (
-            <a class:list={['event-card', { 'event-card-poster': event.id === 'ai-workshop-hung-en-hospital' || event.data.posters?.length > 0 }]} href={`${base}events/${event.id}/`}>
+            <a class:list={['event-card', { 'event-card-poster': event.id === 'ai-workshop-hung-en-hospital' || event.data.posters?.some((poster) => poster.src === event.data.image) }]} href={`${base}events/${event.id}/`}>
               {event.data.image && (
                 <img src={imageSrc(event.data.image)} alt={event.data.title} loading="lazy" width="320" height="200" />
               )}

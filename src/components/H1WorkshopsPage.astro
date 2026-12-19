@@ -7,7 +7,12 @@ import StatusBadge from './StatusBadge.astro';
 interface Props { event: CollectionEntry<'events'> }
 const { event } = Astro.props;
 const { Content } = await render(event);
-const { title, subtitle, summary, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
+const { title, image, summary, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
+const certificates = [
+  { title: '初階國際版證書', detail: '完成初階工作坊課程，核發對應訓練證書。', id: '19uTBbxtgzAYt_COQaZUgdkFTYKst4Qa1i5Bgi8K92mM' },
+  { title: '進階國際版證書', detail: '完成進階工作坊課程，核發對應訓練證書。', id: '1nhnM9MkUn_Akb4w-nMvtDYdfDiAUcjst7Wgi3S896BI' },
+  { title: '時數證明', detail: '提供課程參與時數證明，留下專業學習紀錄。', id: '1Ko1PCNYmo4FsSf5ySyjIVYfnM1qXPj6GdHLmqgc2P-E' },
+];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const guide = [
   { id: 'clinical', number: '01', date: '2027/02/20–21（六、日）', format: '全線上', title: '醫護臨床初階', audience: '醫院與診所臨床醫事人員・零基礎友善', detail: '把院內 SOP 拆成欄位與操作步驟，用 AI 設計科部需要的行政工具。' },
@@ -23,19 +28,17 @@ const guide = [
       <div>
         <a class="back-link" href={`${base}events/`}>← 返回活動報名專區</a>
         <div class="eyebrow"><span>2027 上半年選課指南</span><StatusBadge status={status} /></div>
-        <h1>116 上半年度 AI 高效工作坊<span>從醫院到社區，把時間留給照護</span></h1>
-        <p class="hero-intro">{subtitle}</p>
+        <h1>116 上半年度 AI 高效工作坊 開課囉！！<span>從醫院臨床到行政管理，把時間留給專業</span></h1>
+        <p class="hero-intro">{summary}</p>
         <div class="hero-actions">
           <a class="register-button" href={registrationLink} target="_blank" rel="noopener noreferrer">立即前往線上報名 →</a>
           <a class="outline-button" href="#guide">查看四場選課指南 ↓</a>
         </div>
         <p class="early-note">四場早鳥優惠至 <strong>2027/02/10 23:59</strong></p>
       </div>
-      <figure class="poster">
-        <a href={`${base}${posters[0].src}`} target="_blank" rel="noopener noreferrer" aria-label="放大查看 2027 上半年選課指南海報（另開新分頁）">
-          <img src={`${base}${posters[0].src}`} alt={posters[0].alt} width={posters[0].width} height={posters[0].height} fetchpriority="high" />
-        </a>
-        <figcaption>2027 上半年選課指南・點擊海報可放大</figcaption>
+      <figure class="poster hero-visual">
+        <img src={`${base}${image}`} alt="醫藥護團隊共同運用 AI 製作儀表板、優化工作流與衛教素材的情境示意" width="1536" height="1024" fetchpriority="high" />
+        <figcaption>從臨床到管理，讓 AI 成為專業工作的助力｜AI 情境示意圖</figcaption>
       </figure>
     </div>
   </header>
@@ -45,6 +48,8 @@ const guide = [
       <a href="#guide">選課總覽</a>
       {guide.map((item) => <a href={`#${item.id}`}>{item.number} {item.title}</a>)}
       <a href="#fees">費用與優惠</a>
+      <a href="#certificates">完課證書</a>
+      <a href="#poster">選課海報</a>
     </div>
   </nav>
 
@@ -67,6 +72,31 @@ const guide = [
   </section>
 
   <div class="course-content container"><Content /></div>
+
+  <section class="guide-section container" id="certificates" aria-labelledby="certificates-title">
+    <p class="eyebrow">讓學習成果有紀錄</p>
+    <h2 id="certificates-title">完課獲得國際版訓練證書</h2>
+    <p>完成課程後，由臺灣遠距藥事照護協會核發對應的初階或進階國際版訓練證書，並提供時數證明。繼續教育學分申請中。</p>
+    <div class="certificate-grid">
+      {certificates.map((certificate) => (
+        <a class="guide-card" href={`https://docs.google.com/drawings/d/${certificate.id}/edit?usp=sharing`} target="_blank" rel="noopener noreferrer">
+          <h3>{certificate.title}</h3>
+          <p>{certificate.detail}</p>
+          <span class="card-link">查看證書樣式 ↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="guide-section container" id="poster" aria-labelledby="poster-title">
+    <h2 id="poster-title">2027 上半年選課指南海報</h2>
+    <p>四場特色、費用與優惠一次掌握，點擊海報可放大查看。</p>
+    <figure class="poster full-poster">
+      <a href={`${base}${posters[0].src}`} target="_blank" rel="noopener noreferrer" aria-label="放大查看選課指南海報（另開新分頁）">
+        <img src={`${base}${posters[0].src}`} alt={posters[0].alt} width={posters[0].width} height={posters[0].height} loading="lazy" />
+      </a>
+    </figure>
+  </section>
 
   <section class="register-section" aria-labelledby="register-title">
     <div class="container register-layout">
@@ -106,6 +136,9 @@ const guide = [
   .early-note { color: var(--color-primary-dark); font-size: var(--text-sm); }
   .poster { margin: 0; padding: 0.75rem; background: var(--color-white); border: 1px solid var(--color-line); border-radius: 1rem; box-shadow: var(--shadow-card); }
   .poster img { display: block; width: 100%; height: auto; }
+  .hero-visual { overflow: hidden; }
+  .full-poster { max-width: 42rem; margin-inline: auto; }
+  .certificate-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
   .poster figcaption { padding-top: 0.75rem; text-align: center; color: var(--color-ink-soft); font-size: var(--text-xs); }
   .section-nav { border-block: 1px solid var(--color-line); background: var(--color-white); }
   .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 1rem; }
@@ -144,6 +177,7 @@ const guide = [
   .contact-card a { display: block; margin-block: 0.5rem; overflow-wrap: anywhere; }
   a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
   @media (min-width: 768px) {
+    .certificate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .guide-grid, .course-content :global(.course-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .course-content :global(.workshop-session), .course-content :global(.workshop-fees) { padding: 2rem; }
   }

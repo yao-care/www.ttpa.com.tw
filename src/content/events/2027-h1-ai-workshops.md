@@ -1,17 +1,16 @@
 ---
-title: "116 上半年度 AI 高效工作坊｜從醫院到社區，把時間留給照護"
-subtitle: "依照需求選課，四場可複選。初階歡迎零基礎學員，線上課程錄影可無限次回放並提供老師線上輔導；繼續教育學分及訓練證書申請中。"
+title: "116 上半年度 AI 高效工作坊 開課囉！！從醫院臨床到行政管理，把時間留給專業"
 dateLabel: "2027/02/20–21、04/24–25、05/15–16、06/19–20"
 date: 2027-02-20
 location: "全線上／中部實體／南部實體（實體地點依協會公告為準）"
 status: "開放報名"
 category: "上半年工作坊課程合輯"
-summary: "四場可複選：醫護臨床初階、進階工作坊、南部實體初階及社區藥學初階。四場早鳥優惠至 2027/02/10 23:59，依工作需求選擇適合的課程。"
+summary: "TTPA AI 高效工作坊含線上與實體，專為醫院醫藥護臨床、行政主管及社區藥局團隊設計，零基礎到進階都能選。課後學會製作AI簡報、優化單位工作流、DIY 醫療與藥局系統、製作衛教影音海報，進階更能打造儀表板與 AI 自動化串接；完課核發訓練證書（並申請繼續教育學分），把時間留給照護。"
 registrationLink: "https://ttpa-course-payments.ray960156.chatgpt.site/register"
 contactName: "秘書處 邱昶智藥師"
 contactPhone: "0911-095-529"
 contactEmail: "ttpa2014@gmail.com"
-image: "img/2027-h1-workshop-poster.png"
+image: "img/2027-h1-workshop-hero.png"
 posters:
   - src: "img/2027-h1-workshop-poster.png"
     title: "2027 上半年選課指南"
@@ -298,7 +297,7 @@ sourceSlug: "2027-h1-ai-workshops"
 - 協作單位須簽署 MOU，每場共用 3 個名額。
 - 學生不適用團報。
 - 溫故知新不適用團報及合報。
-- 繼續教育學分及訓練證書申請中。
+- 完課核發國際版訓練證書，並提供時數證明；繼續教育學分申請中。
 - 實體地點與課程詳情依協會公告為準；未列出的上課時段依各場公告。
 
 </section>

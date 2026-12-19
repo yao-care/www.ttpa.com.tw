@@ -67,7 +67,7 @@ const activityHighlights = [
         kind: featuredEvent.data.category ?? '近期活動',
         status: featuredEvent.data.status ?? '活動資訊',
         tone: 'open',
-        isPoster: (featuredEvent.data.posters?.length ?? 0) > 0,
+        isPoster: featuredEvent.data.posters?.some((poster) => poster.src === featuredEvent.data.image) ?? false,
         title: featuredEvent.data.title,
         dateLabel: featuredEvent.data.dateLabel,
         summary: featuredEvent.data.summary,
