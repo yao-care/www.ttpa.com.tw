@@ -48,6 +48,7 @@ const guide = [
       <a href="#guide">選課總覽</a>
       {guide.map((item) => <a href={`#${item.id}`}>{item.number} {item.title}</a>)}
       <a href="#fees">費用與優惠</a>
+      <a href="#faq">常見問題</a>
       <a href="#certificates">完課證書</a>
       <a href="#poster">選課海報</a>
     </div>
@@ -156,8 +157,15 @@ const guide = [
   .audience { color: var(--color-ink-soft); }
   .card-link { margin-top: auto; font-weight: 700; color: var(--color-primary); }
   .course-content { padding-bottom: 3rem; }
-  .course-content :global(.workshop-session), .course-content :global(.workshop-fees) { margin-bottom: 2rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 1rem; scroll-margin-top: 6rem; }
-  .course-content :global(.workshop-session > h2), .course-content :global(.workshop-fees > h2) { margin-top: 0; color: var(--color-primary-dark); font-size: var(--text-xl); }
+  .course-content :global(.workshop-session), .course-content :global(.workshop-fees), .course-content :global(.workshop-faq) { margin-bottom: 2rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 1rem; scroll-margin-top: 6rem; }
+  .course-content :global(.workshop-session > h2), .course-content :global(.workshop-fees > h2), .course-content :global(.workshop-faq > h2) { margin-top: 0; color: var(--color-primary-dark); font-size: var(--text-xl); }
+  .course-content :global(.faq-list) { display: grid; gap: 0.75rem; }
+  .course-content :global(.faq-list details) { border: 1px solid var(--color-line); border-radius: 0.75rem; background: var(--color-white); }
+  .course-content :global(.faq-list details[open]) { background: var(--color-brand-soft); }
+  .course-content :global(.faq-list summary) { padding: 1rem; color: var(--color-primary-dark); font-weight: 700; cursor: pointer; }
+  .course-content :global(.faq-list summary::marker) { color: var(--color-accent); }
+  .course-content :global(.faq-list summary:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 0.75rem; }
+  .course-content :global(.faq-list p) { margin: 0; padding: 0 1rem 1rem; color: var(--color-ink-soft); }
   .course-content :global(h3) { margin-top: 2rem; font-size: var(--text-lg); color: var(--color-accent); }
   .course-content :global(p), .course-content :global(li) { line-height: 1.8; }
   .course-content :global(.course-grid) { display: grid; gap: 1rem; }
@@ -179,7 +187,7 @@ const guide = [
   @media (min-width: 768px) {
     .certificate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .guide-grid, .course-content :global(.course-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .course-content :global(.workshop-session), .course-content :global(.workshop-fees) { padding: 2rem; }
+    .course-content :global(.workshop-session), .course-content :global(.workshop-fees), .course-content :global(.workshop-faq) { padding: 2rem; }
   }
   @media (min-width: 1024px) {
     .hero-layout { grid-template-columns: 1.2fr 0.8fr; gap: 3rem; }
