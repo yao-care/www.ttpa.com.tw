@@ -44,7 +44,7 @@ const guide = [
     <div class="container nav-links">
       <a href="#guide">選課總覽</a>
       {guide.map((item) => <a href={`#${item.id}`}>{item.number} {item.title}</a>)}
-      <a href="#fees">費用與優惠</a><a href="#posters">課程海報</a>
+      <a href="#fees">費用與優惠</a>
     </div>
   </nav>
 
@@ -66,20 +66,6 @@ const guide = [
     </div>
   </section>
 
-  <section class="promotion-posters container" id="posters" aria-labelledby="promotion-posters-title">
-    <h2 id="promotion-posters-title">課程海報</h2>
-    <p>查看上半年選課、第一場醫護臨床課程、講師及費用退費資訊。點擊海報可放大。</p>
-    <div class="promotion-grid">
-      {posters.map((poster) => (
-        <figure class="poster">
-          <a href={base + poster.src} target="_blank" rel="noopener noreferrer">
-            <img src={base + poster.src} alt={poster.alt} width={poster.width} height={poster.height} loading="lazy" />
-          </a>
-          <figcaption>{poster.title}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
   <div class="course-content container"><Content /></div>
 
   <section class="register-section" aria-labelledby="register-title">
@@ -166,8 +152,4 @@ const guide = [
     .register-layout { grid-template-columns: 1.2fr 0.8fr; }
     .workshops-hero { padding-block: 3rem; }
   }
-  .promotion-posters { padding-block: 2rem 3rem; scroll-margin-top: 6rem; }
-  .promotion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
-  .promotion-grid .poster { display: flex; flex-direction: column; justify-content: space-between; }
-  .promotion-grid .poster img { aspect-ratio: 2480 / 3508; object-fit: contain; }
 </style>

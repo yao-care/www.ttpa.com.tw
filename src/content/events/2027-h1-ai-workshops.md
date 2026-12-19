@@ -11,31 +11,11 @@ registrationLink: "https://ttpa-course-payments.ray960156.chatgpt.site/register"
 contactName: "秘書處 邱昶智藥師"
 contactPhone: "0911-095-529"
 contactEmail: "ttpa2014@gmail.com"
-image: "img/2027-h1-selection-guide.png"
+image: "img/2027-h1-workshop-poster.png"
 posters:
-  - src: "img/2027-h1-selection-guide.png"
+  - src: "img/2027-h1-workshop-poster.png"
     title: "2027 上半年選課指南"
-    alt: "四場 AI 工作坊日期、授課方式、早鳥費用與報名資訊"
-    width: 2480
-    height: 3508
-  - src: "img/2027-clinical-workshop.png"
-    title: "第 1 場｜醫護臨床初階"
-    alt: "2 月 20 至 21 日全線上工作坊，四門課程、學分申請及報名資訊"
-    width: 2480
-    height: 3508
-  - src: "img/2027-clinical-instructors.jpg"
-    title: "第 1 場｜講師陣容"
-    alt: "蔡秀敏、邱昶智、陳晏緹、黃品叡講師及各自的授課主題"
-    width: 1721
-    height: 2435
-  - src: "img/2027-clinical-fees.png"
-    title: "第 1 場｜費用與退費"
-    alt: "兩日課程費用、報名折扣、退費及名額轉讓規定"
-    width: 2480
-    height: 3508
-  - src: "img/2027-clinical-workshop-light.png"
-    title: "第 1 場｜課程宣傳海報"
-    alt: "醫藥護專業人員臨床實務應用初階工作坊課程與優惠"
+    alt: "116 上半年度 AI 高效工作坊選課指南：四場日期、學群特色、早鳥費用及報名優惠"
     width: 2480
     height: 3508
 featured: true
@@ -46,7 +26,7 @@ sourceSlug: "2027-h1-ai-workshops"
 
 ## 第 1 場｜初階工作坊（醫護臨床場）
 
-**2027/02/20–21（六、日）｜全線上｜預定每日 09:30–17:00**
+**2027/02/20–21（六、日）｜全線上**
 
 適合學群：醫院與診所臨床醫師、藥師、護理師／專科護理師及臨床醫事人員。零基礎友善，輪班可透過錄影無限次回放。
 
@@ -55,7 +35,7 @@ sourceSlug: "2027-h1-ai-workshops"
 <div class="course-grid">
 <article class="course-card">
 
-#### Codex
+#### 從 ChatGPT 到 Codex
 
 **講師｜蔡秀敏**
 
@@ -66,7 +46,7 @@ sourceSlug: "2027-h1-ai-workshops"
 </article>
 <article class="course-card">
 
-#### AI 實作醫療臨床 APP
+#### AI 打造 DIY 醫療臨床專屬系統
 
 **講師｜邱昶智**
 
@@ -93,7 +73,7 @@ sourceSlug: "2027-h1-ai-workshops"
 </article>
 <article class="course-card">
 
-#### AI 工作流優化分享
+#### 醫療 AI 工作流優化實作應用
 
 **講師｜黃品叡**
 
@@ -303,8 +283,8 @@ sourceSlug: "2027-h1-ai-workshops"
 
 | 場次 | 一般 | 早鳥 | 協作單位 | 學生方案 | 溫故知新 |
 | --- | --- | --- | --- | --- | --- |
-| 2、4、6 月場 | NT$5,500 | NT$5,000 | NT$3,000 | NT$4,000 | NT$1,980 |
-| 5 月南部實體場（含午餐） | NT$6,600 | NT$6,000 | NT$3,000 | NT$4,950 | NT$1,980 |
+| 2、4、6 月場 | NT$5,500 | NT$5,000 | NT$4,500 | NT$4,000 | NT$1,980 |
+| 5 月南部實體場（含午餐） | NT$6,600 | NT$6,000 | NT$4,500 | NT$4,950 | NT$1,980 |
 
 </div>
 
@@ -315,17 +295,10 @@ sourceSlug: "2027-h1-ai-workshops"
 
 ### 報名前請留意
 
-- 協作單位須簽署 MOU，每單位限 3 人。
-- 大學醫事相關學生須附學生證。
+- 協作單位須簽署 MOU，每場共用 3 個名額。
+- 學生不適用團報。
 - 溫故知新不適用團報及合報。
-- 繼續教育學分及訓練證書申請中。第 1 場申請台灣臨床藥學會 12 學分、護理師 12 學分及遠距藥事訓練證書 16 小時，以核定結果為準。
+- 繼續教育學分及訓練證書申請中。
 - 實體地點與課程詳情依協會公告為準；未列出的上課時段依各場公告。
 
-
-### 第 1 場｜費用、退費與轉期
-
-- 秘書處審核通過後，將寄送綠界繳費連結至報名者的電子信箱。
-- 申請退費請備妥收據或付款證明，透過課程 LINE 群組或協會信箱申請，核准後 7 個工作日內處理。個人取消的退款金額與手續費請洽秘書處。
-- 名額轉讓或免費轉期須於開課前至少 7 天提出並經秘書處審核。免費轉期以一次為限，僅適用同等級課程。
-- 如遇天災、法規變動等不可抗力停課，可選擇全額退費或免費轉期。
 </section>
