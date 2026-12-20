@@ -84,7 +84,7 @@ export function setupStaff() {
       timer = window.setTimeout(() => current.abort(), 180_000);
       code.value = '';
       hint('正在開啟內部頁，首次下載約 42 MB…');
-      const bytes = new Uint8Array(42175028);
+      const bytes = new Uint8Array(42195528);
       const size = 4 * 1024 * 1024;
       const count = Math.ceil(bytes.length / size);
       let next = 0;
