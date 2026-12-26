@@ -21,9 +21,20 @@ featured: true
 sourceSlug: "2027-h1-ai-workshops"
 ---
 
-<section class="workshop-session" id="clinical">
+<section class="workshop-guide" id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">四場工作坊，依需求選課</h2>
+  <p>每場兩天、可複選。展開場次查看完整課綱與講師。</p>
 
-## 第 1 場｜初階工作坊（醫護臨床場）
+<details class="workshop-session" id="clinical" name="h1-workshop-sessions">
+<summary>
+  <span class="session-number">01</span>
+  <span class="session-label">
+    <strong>醫護臨床初階</strong>
+    <span>2/20–21（六、日）｜全線上</span>
+  </span>
+</summary>
+
+<div class="session-content">
 
 **2027/02/20–21（六、日）｜全線上**
 
@@ -82,11 +93,19 @@ sourceSlug: "2027-h1-ai-workshops"
 
 </article>
 </div>
-</section>
+</div>
+</details>
 
-<section class="workshop-session" id="advanced">
+<details class="workshop-session" id="advanced" name="h1-workshop-sessions">
+<summary>
+  <span class="session-number">02</span>
+  <span class="session-label">
+    <strong>進階工作坊</strong>
+    <span>4/24（六）線上・4/25（日）中部實體</span>
+  </span>
+</summary>
 
-## 第 2 場｜進階工作坊
+<div class="session-content">
 
 **2027/04/24（六）線上＋04/25（日）中部實體｜兩日皆為 09:00–16:00**
 
@@ -144,11 +163,19 @@ sourceSlug: "2027-h1-ai-workshops"
 
 </article>
 </div>
-</section>
+</div>
+</details>
 
-<section class="workshop-session" id="south">
+<details class="workshop-session" id="south" name="h1-workshop-sessions">
+<summary>
+  <span class="session-number">03</span>
+  <span class="session-label">
+    <strong>南部實體初階</strong>
+    <span>5/15–16（六、日）｜南部實體（含午餐）</span>
+  </span>
+</summary>
 
-## 第 3 場｜初階工作坊（南部場）
+<div class="session-content">
 
 **2027/05/15–16（六、日）｜南部實體（含午餐）**
 
@@ -207,11 +234,19 @@ sourceSlug: "2027-h1-ai-workshops"
 
 </article>
 </div>
-</section>
+</div>
+</details>
 
-<section class="workshop-session" id="community">
+<details class="workshop-session" id="community" name="h1-workshop-sessions">
+<summary>
+  <span class="session-number">04</span>
+  <span class="session-label">
+    <strong>社區藥學初階</strong>
+    <span>6/19–20（六、日）｜全線上</span>
+  </span>
+</summary>
 
-## 第 4 場｜初階工作坊（社區藥學場）
+<div class="session-content">
 
 **2027/06/19–20（六、日）｜全線上**
 
@@ -270,21 +305,30 @@ sourceSlug: "2027-h1-ai-workshops"
 
 </article>
 </div>
+</div>
+</details>
+
 </section>
 
 <section class="workshop-fees" id="fees">
 
 ## 報名費用與優惠方案
 
-以下費用為**每人每場，新臺幣**。四場早鳥優惠皆至 **2027/02/10 23:59（臺灣時間）**。
+金額為每人每場、新臺幣元。四場早鳥優惠皆至 **2027/02/10 23:59（臺灣時間）**。
 
-<div class="fee-table" role="region" aria-label="課程費用比較表，可左右捲動" tabindex="0">
-
-| 場次 | 一般 | 早鳥 | 協作單位 | 學生方案 | 溫故知新 |
-| --- | --- | --- | --- | --- | --- |
-| 2、4、6 月場 | NT$5,500 | NT$5,000 | NT$4,500 | NT$4,000 | NT$1,980 |
-| 5 月南部實體場（含午餐） | NT$6,600 | NT$6,000 | NT$4,500 | NT$4,950 | NT$1,980 |
-
+<div class="fee-table">
+  <table aria-label="各場課程費用（新臺幣元）">
+    <thead>
+      <tr><th scope="col">方案</th><th scope="col">2、4、6 月場</th><th scope="col">5 月南部場</th></tr>
+    </thead>
+    <tbody>
+      <tr class="early-fee"><th scope="row">早鳥</th><td>5,000</td><td>6,000</td></tr>
+      <tr><th scope="row">一般</th><td>5,500</td><td>6,600</td></tr>
+      <tr><th scope="row">協作單位</th><td>4,500</td><td>4,500</td></tr>
+      <tr><th scope="row">學生方案</th><td>4,000</td><td>4,950</td></tr>
+      <tr><th scope="row">溫故知新</th><td>1,980</td><td>1,980</td></tr>
+    </tbody>
+  </table>
 </div>
 
 ### 加碼優惠
