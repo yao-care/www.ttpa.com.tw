@@ -4,12 +4,14 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StatusBadge from './StatusBadge.astro';
 import H1WorkshopFaq from './H1WorkshopFaq.astro';
-import { bonusLessons, faq } from '../config/h1-workshop-faq';
 
 interface Props { event: CollectionEntry<'events'> }
 const { event } = Astro.props;
 const { Content } = await render(event);
-const { title, image, summary, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
+const { image, summary, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
+const courseName = '專為醫療人員設計的 AI 實作工作坊';
+const seoTitle = `${courseName}｜初階到進階階段式培訓・核發訓練證書｜TTPA 116 上半年`;
+const seoDescription = 'TTPA 專為醫藥護臨床與社區藥局打造的階段式 AI 實作工作坊（線上＋實體），完課核發國際版訓練證書並申請繼續教育學分；報初階贈 5 堂入門課，早鳥至 2/10，可開統編發票報帳。';
 const ogImage = '/img/og-2027-h1-ai-workshops.jpg';
 const earlyBirdDeadline = '2027-02-10T23:59:59+08:00';
 const certificates = [
@@ -64,39 +66,19 @@ const jsonLd = {
     {
       '@type': 'Course',
       '@id': `${pageUrl}#course`,
-      name: '116 上半年度 AI 高效工作坊',
-      description: summary,
+      name: courseName,
+      description: seoDescription,
       url: pageUrl,
       inLanguage: 'zh-TW',
       provider: organization,
       hasCourseInstance: events.map(({ '@id': id }) => ({ '@id': id })),
     },
     ...events,
-    {
-      '@type': 'FAQPage',
-      '@id': `${pageUrl}#faq`,
-      url: pageUrl,
-      inLanguage: 'zh-TW',
-      mainEntity: faq.map(({ question, answer, bonus }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: bonus ? [
-            answer,
-            bonusLessons.heading,
-            bonusLessons.duration,
-            ...bonusLessons.titles.map((lesson, index) => `${index + 1}. ${lesson}`),
-            bonusLessons.extra,
-          ].join('\n') : answer,
-        },
-      })),
-    },
   ],
 };
 ---
 
-<BaseLayout title={`${title}｜臺灣遠距藥事照護協會`} description={summary} ogImage={ogImage}>
+<BaseLayout title={seoTitle} description={seoDescription} ogImage={ogImage}>
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </Fragment>
