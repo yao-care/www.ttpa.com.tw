@@ -3,26 +3,103 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StatusBadge from './StatusBadge.astro';
+import H1WorkshopFaq from './H1WorkshopFaq.astro';
+import { bonusLessons, faq } from '../config/h1-workshop-faq';
 
 interface Props { event: CollectionEntry<'events'> }
 const { event } = Astro.props;
 const { Content } = await render(event);
 const { title, image, summary, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
+const ogImage = '/img/og-2027-h1-ai-workshops.jpg';
+const earlyBirdDeadline = '2027-02-10T23:59:59+08:00';
 const certificates = [
   { title: '初階國際版證書', detail: '完成初階工作坊課程，核發對應訓練證書。', id: '19uTBbxtgzAYt_COQaZUgdkFTYKst4Qa1i5Bgi8K92mM' },
   { title: '進階國際版證書', detail: '完成進階工作坊課程，核發對應訓練證書。', id: '1nhnM9MkUn_Akb4w-nMvtDYdfDiAUcjst7Wgi3S896BI' },
   { title: '時數證明', detail: '提供課程參與時數證明，留下專業學習紀錄。', id: '1Ko1PCNYmo4FsSf5ySyjIVYfnM1qXPj6GdHLmqgc2P-E' },
 ];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const online = { '@type': 'VirtualLocation', name: '線上授課' } as const;
+const inPerson = (region: string) => ({ '@type': 'Place', name: `${region}（實體地點依協會公告）` });
+const standardFees = { earlyBird: 5000, regular: 5500 };
+// 日期、形式與費用以本頁場次資訊及費用表為準；未公告場址或時間不填猜測值。
 const guide = [
-  { id: 'clinical', number: '01', date: '2027/02/20–21（六、日）', format: '全線上', title: '醫護臨床初階', audience: '醫院與診所臨床醫事人員・零基礎友善', detail: '把院內 SOP 拆成欄位與操作步驟，用 AI 設計科部需要的行政工具。' },
-  { id: 'advanced', number: '02', date: '2027/04/24–25（六、日）', format: '04/24 線上・04/25 中部實體', title: '進階工作坊', audience: '臨床與社區跨學群・適合有 AI 基礎者', detail: '串接 AI 工具，讓重複工作自動化，關鍵步驟由你親自把關。' },
-  { id: 'south', number: '03', date: '2027/05/15–16（六、日）', format: '南部實體（含午餐）', title: '南部實體初階', audience: '南部醫院與社區醫事人員・偏好面對面實作', detail: '面對面跟著講師操作，隨時提問，依講師的即時回饋當場調整再試。' },
-  { id: 'community', number: '04', date: '2027/06/19–20（六、日）', format: '全線上', title: '社區藥學初階', audience: '社區藥師、藥局負責人與營運團隊・零基礎友善', detail: '聚焦用 AI 協助藥局做用藥衛教、自媒體行銷及 DIY 管理系統。' },
+  { id: 'clinical', number: '01', date: '2027/02/20–21（六、日）', format: '全線上', title: '醫護臨床初階', audience: '醫院與診所臨床醫事人員・零基礎友善', detail: '把院內 SOP 拆成欄位與操作步驟，用 AI 設計科部需要的行政工具。',
+    startDate: '2027-02-20', endDate: '2027-02-21', attendance: 'Online', locations: [online], fees: standardFees },
+  { id: 'advanced', number: '02', date: '2027/04/24–25（六、日）', format: '04/24 線上・04/25 中部實體', title: '進階工作坊', audience: '臨床與社區跨學群・適合有 AI 基礎者', detail: '串接 AI 工具，讓重複工作自動化，關鍵步驟由你親自把關。',
+    startDate: '2027-04-24T09:00:00+08:00', endDate: '2027-04-25T16:00:00+08:00', attendance: 'Mixed', locations: [online, inPerson('中部')], fees: standardFees },
+  { id: 'south', number: '03', date: '2027/05/15–16（六、日）', format: '南部實體（含午餐）', title: '南部實體初階', audience: '南部醫院與社區醫事人員・偏好面對面實作', detail: '面對面跟著講師操作，隨時提問，依講師的即時回饋當場調整再試。',
+    startDate: '2027-05-15', endDate: '2027-05-16', attendance: 'Offline', locations: [inPerson('南部')], fees: { earlyBird: 6000, regular: 6600 } },
+  { id: 'community', number: '04', date: '2027/06/19–20（六、日）', format: '全線上', title: '社區藥學初階', audience: '社區藥師、藥局負責人與營運團隊・零基礎友善', detail: '聚焦用 AI 協助藥局做用藥衛教、自媒體行銷及 DIY 管理系統。',
+    startDate: '2027-06-19', endDate: '2027-06-20', attendance: 'Online', locations: [online], fees: standardFees },
 ];
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const organization = {
+  '@type': 'Organization',
+  name: '臺灣遠距藥事照護協會',
+  url: new URL(base, Astro.site).href,
+};
+const offer = { '@type': 'Offer', priceCurrency: 'TWD', url: registrationLink };
+const events = guide.map((item) => ({
+  '@type': ['Event', 'CourseInstance'],
+  '@id': `${pageUrl}#${item.id}`,
+  name: `116 上半年度 AI 高效工作坊｜第 ${Number(item.number)} 場：${item.title}`,
+  description: item.detail,
+  url: `${pageUrl}#${item.id}`,
+  image: new URL(`${base}${ogImage.slice(1)}`, Astro.site).href,
+  startDate: item.startDate,
+  endDate: item.endDate,
+  courseMode: item.format,
+  eventAttendanceMode: `https://schema.org/${item.attendance}EventAttendanceMode`,
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: item.locations,
+  organizer: organization,
+  offers: [
+    { ...offer, name: '早鳥價', price: item.fees.earlyBird, validThrough: earlyBirdDeadline },
+    { ...offer, name: '一般價', price: item.fees.regular },
+  ],
+}));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Course',
+      '@id': `${pageUrl}#course`,
+      name: '116 上半年度 AI 高效工作坊',
+      description: summary,
+      url: pageUrl,
+      inLanguage: 'zh-TW',
+      provider: organization,
+      hasCourseInstance: events.map(({ '@id': id }) => ({ '@id': id })),
+    },
+    ...events,
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      url: pageUrl,
+      inLanguage: 'zh-TW',
+      mainEntity: faq.map(({ question, answer, bonus }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: bonus ? [
+            answer,
+            bonusLessons.heading,
+            bonusLessons.duration,
+            ...bonusLessons.titles.map((lesson, index) => `${index + 1}. ${lesson}`),
+            bonusLessons.extra,
+          ].join('\n') : answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${title}｜臺灣遠距藥事照護協會`} description={summary}>
+<BaseLayout title={`${title}｜臺灣遠距藥事照護協會`} description={summary} ogImage={ogImage}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  </Fragment>
   <header class="workshops-hero">
     <div class="container hero-layout">
       <div>
@@ -72,7 +149,10 @@ const guide = [
     </div>
   </section>
 
-  <div class="course-content container"><Content /></div>
+  <div class="course-content container">
+    <Content />
+    <H1WorkshopFaq />
+  </div>
 
   <section class="guide-section container" id="certificates" aria-labelledby="certificates-title">
     <p class="eyebrow">讓學習成果有紀錄</p>
@@ -116,6 +196,11 @@ const guide = [
       </div>
     </div>
   </section>
+
+  <aside class="h1-workshop-mobile-register" aria-label="快速報名">
+    <span>早鳥至 <time datetime={earlyBirdDeadline}>2/10</time> 截止</span>
+    <a href={registrationLink} class="register-button" target="_blank" rel="noopener noreferrer">立即報名</a>
+  </aside>
 </BaseLayout>
 
 <style>
@@ -166,6 +251,10 @@ const guide = [
   .course-content :global(.faq-list summary::marker) { color: var(--color-accent); }
   .course-content :global(.faq-list summary:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 0.75rem; }
   .course-content :global(.faq-list p) { margin: 0; padding: 0 1rem 1rem; color: var(--color-ink-soft); }
+  .course-content :global(.faq-bonus) { margin: 0 1rem 1rem; padding: 1rem; border-radius: 0.75rem; background: var(--color-white); }
+  .course-content :global(.faq-bonus h3) { margin: 0 0 0.5rem; font-size: var(--text-base); }
+  .course-content :global(.faq-bonus p) { padding: 0; }
+  .course-content :global(.faq-bonus ol) { padding-inline-start: 1.5rem; }
   .course-content :global(h3) { margin-top: 2rem; font-size: var(--text-lg); color: var(--color-accent); }
   .course-content :global(p), .course-content :global(li) { line-height: 1.8; }
   .course-content :global(.course-grid) { display: grid; gap: 1rem; }
@@ -183,7 +272,32 @@ const guide = [
   .register-layout { display: grid; gap: 2rem; align-items: center; }
   .contact-card { padding: 1.5rem; background: var(--color-white); border-radius: 1rem; border: 1px solid var(--color-line); }
   .contact-card a { display: block; margin-block: 0.5rem; overflow-wrap: anywhere; }
+  .h1-workshop-mobile-register { display: none; }
   a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+  @media (max-width: 768px) {
+    :global(body:has(.h1-workshop-mobile-register)) { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+    :global(html:has(.h1-workshop-mobile-register)) { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+    .h1-workshop-mobile-register {
+      position: fixed;
+      z-index: 30;
+      inset: auto 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.625rem clamp(1rem, 4vw, 2rem) calc(0.625rem + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--color-line);
+      background: var(--color-white);
+      color: var(--color-primary-dark);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .h1-workshop-mobile-register .register-button {
+      flex: none;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+    }
+  }
   @media (min-width: 768px) {
     .certificate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .guide-grid, .course-content :global(.course-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
