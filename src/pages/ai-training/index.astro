@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const heading = '專為醫療人員設計的 AI 實作工作坊';
+const description = '臺灣遠距藥事照護協會（TTPA）為醫師、藥師、護理師、醫療行政與社區藥局團隊提供入門、初階到進階的 AI 實作培訓，完課核發國際版訓練證書與時數證明。';
+const introduction = '臺灣遠距藥事照護協會（TTPA）為醫師、藥師、護理師、醫療行政人員與社區藥局團隊，提供從入門、初階到進階的階段式 AI 實作培訓。TTPA 已累積三年辦理 AI 高效工作坊的經驗，由講師與助教帶領學員動手做出能帶回職場使用的工具，完課核發國際版訓練證書。';
+const currentWorkshop = `${base}events/2027-h1-ai-workshops/`;
+const heroImage = `${base}img/2027-h1-workshop-hero.png`;
+const trainingUrl = new URL(Astro.url.pathname, Astro.site).href;
+const stages = [
+  { level: '入門', focus: '認識工具與風險', body: '認識 AI 基本概念、常用工具、如何下指令，以及使用 AI 的倫理與風險。報名初階班會加贈 5 堂入門影片。' },
+  { level: '初階', focus: '做出職場需要的工具', body: '零基礎可參加。臨床人員可練習用 AI 建立臨床小工具、知識庫與教學教材；社區藥局人員可練習製作衛教影片、衛教海報、活動網頁與庫存管理系統。' },
+  { level: '進階', focus: '整合資料與工作流程', body: '適合已有 AI 基礎的醫事人員，練習製作數據儀表板、設計團隊可重複使用的 AI Skills，以及串接 AI Agent 與自動化工作流程。' },
+];
+const certificates = [
+  { label: '初階國際版證書', id: '19uTBbxtgzAYt_COQaZUgdkFTYKst4Qa1i5Bgi8K92mM' },
+  { label: '進階國際版證書', id: '1nhnM9MkUn_Akb4w-nMvtDYdfDiAUcjst7Wgi3S896BI' },
+  { label: '時數證明', id: '1Ko1PCNYmo4FsSf5ySyjIVYfnM1qXPj6GdHLmqgc2P-E' },
+];
+const course = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  '@id': `${trainingUrl}#course`,
+  url: trainingUrl,
+  name: heading,
+  description,
+  inLanguage: 'zh-TW',
+  image: new URL(heroImage, Astro.site).href,
+  provider: {
+    '@type': 'Organization',
+    name: '臺灣遠距藥事照護協會',
+    alternateName: 'TTPA',
+    url: new URL(base, Astro.site).href,
+  },
+  teaches: [
+    'AI 基礎概念、下指令、倫理與風險',
+    '臨床小工具、知識庫、教學教材與社區藥局應用',
+    '數據儀表板、AI Skills、AI Agent 與工作流程自動化',
+  ],
+  educationalCredentialAwarded: '初階或進階國際版訓練證書與時數證明',
+};
+---
+
+<BaseLayout title={`${heading}｜階段式培訓與訓練證書｜TTPA`} description={description}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(course).replace(/</g, '\\u003c')} />
+  </Fragment>
+
+  <main>
+    <section class="training-hero" aria-labelledby="training-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">TTPA｜醫療人員 AI 階段式培訓</p>
+          <h1 id="training-title">{heading}</h1>
+          <p class="intro">{introduction}</p>
+          <a class="training-button" href={currentWorkshop}>查看當期課程與報名 <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="hero-image">
+          <img src={heroImage} width="1536" height="1024" alt="醫藥護人員運用 AI 練習製作儀表板、工作流程與衛教素材的情境示意" fetchpriority="high" />
+          <figcaption>AI 實作培訓情境示意</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container stages-section" id="stages" aria-labelledby="stages-title">
+      <p class="eyebrow">入門 → 初階 → 進階</p>
+      <h2 id="stages-title">階段式培訓</h2>
+      <ol class="stages">
+        {stages.map((stage, index) => (
+          <li class="stage">
+            <p class="stage-number" aria-hidden="true">0{index + 1}</p>
+            <h3>{stage.level}｜{stage.focus}</h3>
+            <p>{stage.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="credentials" aria-labelledby="credentials-title">
+      <div class="container info-grid">
+        <div>
+          <p class="eyebrow">訓練證書與時數證明</p>
+          <h2 id="credentials-title">完課證書</h2>
+          <p>完課後，協會依初階或進階核發國際版訓練證書與時數證明。繼續教育學分申請中。</p>
+        </div>
+        <ul class="credential-links" aria-label="證書與時數證明範本">
+          {certificates.map(({ label, id }) => (
+            <li><a href={`https://docs.google.com/drawings/d/${id}/edit?usp=sharing`} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="container related" aria-labelledby="related-title">
+      <h2 id="related-title">近期課程與過往成果</h2>
+      <div class="related-actions">
+        <a class="training-button" href={currentWorkshop}>查看當期工作坊 <span aria-hidden="true">→</span></a>
+        <a class="training-button button-secondary" href={`${base}results/`}>查看過往活動成果 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .training-hero { background: linear-gradient(135deg, var(--color-brand-soft), var(--color-white)); border-bottom: 1px solid var(--color-brand-tint); }
+  .hero-grid, .info-grid { display: grid; align-items: center; gap: clamp(1.25rem, 4vw, 3rem); }
+  .hero-grid { padding-block: clamp(1.75rem, 5vw, 4rem); }
+  .eyebrow { margin-block: 0 0.65rem; font-size: var(--text-xs); font-weight: 700; color: var(--color-accent); }
+  h1, h2, h3 { margin-block: 0 0.75rem; color: var(--color-primary-dark); }
+  h1 { max-width: 17ch; }
+  .intro { margin-block: 0 1.25rem; }
+  p { line-height: 1.7; }
+  .training-button { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border: 2px solid var(--color-accent); border-radius: 0.65rem; background: var(--color-accent); color: var(--color-white); text-decoration: none; font-weight: 700; }
+  .training-button:hover { background: var(--color-accent-dark); color: var(--color-white); }
+  .button-secondary { background: var(--color-white); color: var(--color-accent); }
+  .hero-image { margin: 0; padding: 0.55rem; border: 1px solid var(--color-brand-tint); border-radius: 1rem; background: var(--color-white); box-shadow: var(--shadow-card); }
+  .hero-image img { display: block; width: 100%; height: auto; border-radius: 0.6rem; }
+  .hero-image figcaption { padding-block: 0.4rem 0.1rem; text-align: center; font-size: var(--text-xs); color: var(--color-ink-soft); }
+  .stages-section, .info-grid, .related { padding-block: clamp(1.75rem, 4vw, 3rem); }
+  .stages { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .stage { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--color-brand-tint); border-top: 0.2rem solid var(--color-primary); border-radius: 0.75rem; background: var(--color-brand-soft); }
+  .stage:nth-child(2) { border-top-color: var(--color-accent); background: var(--color-white); }
+  .stage-number { display: inline-block; margin: 0 0 0.6rem; padding: 0.1rem 0.6rem; border-radius: 0.35rem; background: var(--color-brand-tint); color: var(--color-primary-dark); font-weight: 700; }
+  .stage h3 { font-size: var(--text-base); }
+  .stage p:last-child, .info-grid p:last-child { margin: 0; }
+  .credentials { background: var(--color-brand-soft); border-block: 1px solid var(--color-brand-tint); }
+  .credential-links { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .credential-links a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.85rem; border: 1px solid var(--color-brand-tint); border-radius: 0.5rem; background: var(--color-white); font-weight: 700; }
+  .related-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (min-width: 768px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+    .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .info-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  }
+</style>
