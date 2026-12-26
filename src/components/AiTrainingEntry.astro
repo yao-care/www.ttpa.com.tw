@@ -1,0 +1,37 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<a class="training-entry" href={`${base}ai-training/`}>
+  <span class="entry-copy">
+    <strong>醫療人員 AI 階段式培訓</strong>
+    <span>從入門到進階，了解課程方向與完課證書。</span>
+  </span>
+  <span class="entry-action" aria-hidden="true">查看培訓專頁 →</span>
+</a>
+
+<style>
+  .training-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-block: 0 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--color-brand-tint);
+    border-inline-start: 0.25rem solid var(--color-accent);
+    border-radius: 0.85rem;
+    background: var(--color-brand-soft);
+    text-align: start;
+    text-decoration: none;
+    color: var(--color-primary-dark);
+  }
+  .training-entry:hover { border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+  .entry-copy { display: grid; gap: 0.25rem; }
+  .entry-copy strong { font-size: var(--text-lg); line-height: 1.35; }
+  .entry-copy span { color: var(--color-ink-soft); font-size: var(--text-xs); }
+  .entry-action { color: var(--color-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

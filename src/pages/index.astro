@@ -4,6 +4,7 @@
 // 頁尾快速導流卡片對應「首頁」在 .source/_ia-plan.md § 3 的 4 個子頁，非新創文案。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
+import AiTrainingEntry from '../components/AiTrainingEntry.astro';
 import { getCollection } from 'astro:content';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
@@ -186,6 +187,7 @@ const homeSubpages = [
       <p class="section-eyebrow section-eyebrow-centered">LATEST ACTIONS</p>
       <h2 id="activity-title">近期活動與成果</h2>
       <p class="section-lede">回顧協會近期的線上課程、實體活動與交流成果。</p>
+      <AiTrainingEntry />
       <div class:list={['activity-grid', { 'activity-grid-four': activityHighlights.length === 4 }]}>
         {
           activityHighlights.map((item) => (
