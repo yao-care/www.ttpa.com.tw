@@ -8,16 +8,16 @@ import H1WorkshopFaq from './H1WorkshopFaq.astro';
 interface Props { event: CollectionEntry<'events'> }
 const { event } = Astro.props;
 const { Content } = await render(event);
-const { image, summary, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
+const { image, registrationLink, posters, status, contactName, contactPhone, contactEmail } = event.data;
 const courseName = '專為醫療人員設計的 AI 實作工作坊';
 const seoTitle = `${courseName}｜初階到進階階段式培訓・核發訓練證書｜TTPA 116 上半年`;
 const seoDescription = 'TTPA 專為醫藥護臨床與社區藥局打造的階段式 AI 實作工作坊（線上＋實體），完課核發國際版訓練證書並申請繼續教育學分；報初階贈 5 堂入門課，早鳥至 2/10，可開統編發票報帳。';
 const ogImage = '/img/og-2027-h1-ai-workshops.jpg';
 const earlyBirdDeadline = '2027-02-10T23:59:59+08:00';
 const certificates = [
-  { title: '初階國際版證書', detail: '完成初階工作坊課程，核發對應訓練證書。', id: '19uTBbxtgzAYt_COQaZUgdkFTYKst4Qa1i5Bgi8K92mM' },
-  { title: '進階國際版證書', detail: '完成進階工作坊課程，核發對應訓練證書。', id: '1nhnM9MkUn_Akb4w-nMvtDYdfDiAUcjst7Wgi3S896BI' },
-  { title: '時數證明', detail: '提供課程參與時數證明，留下專業學習紀錄。', id: '1Ko1PCNYmo4FsSf5ySyjIVYfnM1qXPj6GdHLmqgc2P-E' },
+  { title: '初階國際版證書', id: '19uTBbxtgzAYt_COQaZUgdkFTYKst4Qa1i5Bgi8K92mM' },
+  { title: '進階國際版證書', id: '1nhnM9MkUn_Akb4w-nMvtDYdfDiAUcjst7Wgi3S896BI' },
+  { title: '時數證明', id: '1Ko1PCNYmo4FsSf5ySyjIVYfnM1qXPj6GdHLmqgc2P-E' },
 ];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const online = { '@type': 'VirtualLocation', name: '線上授課' } as const;
@@ -25,16 +25,18 @@ const inPerson = (region: string) => ({ '@type': 'Place', name: `${region}（實
 const standardFees = { earlyBird: 5000, regular: 5500 };
 // 日期、形式與費用以本頁場次資訊及費用表為準；未公告場址或時間不填猜測值。
 const guide = [
-  { id: 'clinical', number: '01', date: '2027/02/20–21（六、日）', format: '全線上', title: '醫護臨床初階', audience: '醫院與診所臨床醫事人員・零基礎友善', detail: '把院內 SOP 拆成欄位與操作步驟，用 AI 設計科部需要的行政工具。',
+  { id: 'clinical', number: '01', format: '全線上', title: '醫護臨床初階', detail: '把院內 SOP 拆成欄位與操作步驟，用 AI 設計科部需要的行政工具。',
     startDate: '2027-02-20', endDate: '2027-02-21', attendance: 'Online', locations: [online], fees: standardFees },
-  { id: 'advanced', number: '02', date: '2027/04/24–25（六、日）', format: '04/24 線上・04/25 中部實體', title: '進階工作坊', audience: '臨床與社區跨學群・適合有 AI 基礎者', detail: '串接 AI 工具，讓重複工作自動化，關鍵步驟由你親自把關。',
+  { id: 'advanced', number: '02', format: '04/24 線上・04/25 中部實體', title: '進階工作坊', detail: '串接 AI 工具，讓重複工作自動化，關鍵步驟由你親自把關。',
     startDate: '2027-04-24T09:00:00+08:00', endDate: '2027-04-25T16:00:00+08:00', attendance: 'Mixed', locations: [online, inPerson('中部')], fees: standardFees },
-  { id: 'south', number: '03', date: '2027/05/15–16（六、日）', format: '南部實體（含午餐）', title: '南部實體初階', audience: '南部醫院與社區醫事人員・偏好面對面實作', detail: '面對面跟著講師操作，隨時提問，依講師的即時回饋當場調整再試。',
+  { id: 'south', number: '03', format: '南部實體（含午餐）', title: '南部實體初階', detail: '面對面跟著講師操作，隨時提問，依講師的即時回饋當場調整再試。',
     startDate: '2027-05-15', endDate: '2027-05-16', attendance: 'Offline', locations: [inPerson('南部')], fees: { earlyBird: 6000, regular: 6600 } },
-  { id: 'community', number: '04', date: '2027/06/19–20（六、日）', format: '全線上', title: '社區藥學初階', audience: '社區藥師、藥局負責人與營運團隊・零基礎友善', detail: '聚焦用 AI 協助藥局做用藥衛教、自媒體行銷及 DIY 管理系統。',
+  { id: 'community', number: '04', format: '全線上', title: '社區藥學初階', detail: '聚焦用 AI 協助藥局做用藥衛教、自媒體行銷及 DIY 管理系統。',
     startDate: '2027-06-19', endDate: '2027-06-20', attendance: 'Online', locations: [online], fees: standardFees },
 ];
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const earlyBirdFrom = Math.min(...guide.map(({ fees }) => fees.earlyBird)).toLocaleString('zh-TW');
+const regularUpTo = Math.max(...guide.map(({ fees }) => fees.regular)).toLocaleString('zh-TW');
 const organization = {
   '@type': 'Organization',
   name: '臺灣遠距藥事照護協會',
@@ -82,22 +84,28 @@ const jsonLd = {
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </Fragment>
+  <div class="workshop-scroll-progress" aria-hidden="true"><span></span></div>
   <header class="workshops-hero">
     <div class="container hero-layout">
       <div>
         <a class="back-link" href={`${base}events/`}>← 返回活動報名專區</a>
-        <div class="eyebrow"><span>2027 上半年選課指南</span><StatusBadge status={status} /></div>
-        <h1>116 上半年度 AI 高效工作坊 開課囉！！<span>從醫院臨床到行政管理，把時間留給專業</span></h1>
-        <p class="hero-intro">{summary}</p>
-        <div class="hero-actions">
-          <a class="register-button" href={registrationLink} target="_blank" rel="noopener noreferrer">立即前往線上報名 →</a>
-          <a class="outline-button" href="#guide">查看四場選課指南 ↓</a>
+        <div class="eyebrow"><span>初階與進階・四場可複選</span><StatusBadge status={status} /></div>
+        <h1>116 上半年度 AI 高效工作坊</h1>
+        <p class="hero-intro">為醫藥護臨床、行政與社區藥局設計的線上與實體課程。零基礎可參加，完課核發訓練證書。</p>
+        <div class="hero-offer">
+          <p class="regular-price">實作工作坊原價最高 <strong>NT${regularUpTo}</strong></p>
+          <p class="offer-price">限時早鳥最低只要 <strong>NT${earlyBirdFrom}</strong></p>
+          <p class="offer-note">最低早鳥價適用 2、4、6 月場；5 月南部實體場原價最高、早鳥 NT$6,000。</p>
         </div>
-        <p class="early-note">四場早鳥優惠至 <strong>2027/02/10 23:59</strong></p>
+        <div class="hero-actions">
+          <a class="register-button" href={registrationLink} target="_blank" rel="noopener noreferrer">立即報名 →</a>
+          <a class="outline-button" href="#guide">比較四場課程 ↓</a>
+        </div>
+        <p class="early-note">早鳥至 <time datetime={earlyBirdDeadline}>2027/02/10 23:59</time>（臺灣時間）</p>
       </div>
       <figure class="poster hero-visual">
         <img src={`${base}${image}`} alt="醫藥護團隊共同運用 AI 製作儀表板、優化工作流與衛教素材的情境示意" width="1536" height="1024" fetchpriority="high" />
-        <figcaption>從臨床到管理，讓 AI 成為專業工作的助力｜AI 情境示意圖</figcaption>
+        <figcaption>AI 情境示意圖</figcaption>
       </figure>
     </div>
   </header>
@@ -105,31 +113,11 @@ const jsonLd = {
   <nav class="section-nav" aria-label="課程合輯快速導覽">
     <div class="container nav-links">
       <a href="#guide">選課總覽</a>
-      {guide.map((item) => <a href={`#${item.id}`}>{item.number} {item.title}</a>)}
       <a href="#fees">費用與優惠</a>
       <a href="#faq">常見問題</a>
       <a href="#certificates">完課證書</a>
-      <a href="#poster">選課海報</a>
     </div>
   </nav>
-
-  <section class="guide-section container" id="guide" aria-labelledby="guide-title">
-    <p class="eyebrow">依照需求選課・四場可複選</p>
-    <h2 id="guide-title">找到適合你的學習場次</h2>
-    <p>從醫護臨床到社區藥學，初階建立實作基礎，進階串接工作流程。每場兩天，實體地點依協會公告為準。</p>
-    <div class="guide-grid">
-      {guide.map((item) => (
-        <a class="guide-card" href={`#${item.id}`}>
-          <div class="card-top"><span class="number">{item.number}</span><span>{item.format}</span></div>
-          <p class="guide-date">第 {Number(item.number)} 場｜{item.date}</p>
-          <h3>{item.title}</h3>
-          <p class="audience">{item.audience}</p>
-          <p>{item.detail}</p>
-          <span class="card-link">查看講師與課程內容 ↓</span>
-        </a>
-      ))}
-    </div>
-  </section>
 
   <div class="course-content container">
     <Content />
@@ -137,36 +125,31 @@ const jsonLd = {
   </div>
 
   <section class="guide-section container" id="certificates" aria-labelledby="certificates-title">
-    <p class="eyebrow">讓學習成果有紀錄</p>
     <h2 id="certificates-title">完課獲得國際版訓練證書</h2>
-    <p>完成課程後，由臺灣遠距藥事照護協會核發對應的初階或進階國際版訓練證書，並提供時數證明。繼續教育學分申請中。</p>
-    <div class="certificate-grid">
+    <p>協會核發對應程度的訓練證書與時數證明。繼續教育學分申請中。</p>
+    <div class="certificate-links">
       {certificates.map((certificate) => (
-        <a class="guide-card" href={`https://docs.google.com/drawings/d/${certificate.id}/edit?usp=sharing`} target="_blank" rel="noopener noreferrer">
-          <h3>{certificate.title}</h3>
-          <p>{certificate.detail}</p>
-          <span class="card-link">查看證書樣式 ↗</span>
-        </a>
+        <a href={`https://docs.google.com/drawings/d/${certificate.id}/edit?usp=sharing`} target="_blank" rel="noopener noreferrer">{certificate.title} ↗</a>
       ))}
     </div>
   </section>
 
-  <section class="guide-section container" id="poster" aria-labelledby="poster-title">
-    <h2 id="poster-title">2027 上半年選課指南海報</h2>
-    <p>四場特色、費用與優惠一次掌握，點擊海報可放大查看。</p>
-    <figure class="poster full-poster">
-      <a href={`${base}${posters[0].src}`} target="_blank" rel="noopener noreferrer" aria-label="放大查看選課指南海報（另開新分頁）">
-        <img src={`${base}${posters[0].src}`} alt={posters[0].alt} width={posters[0].width} height={posters[0].height} loading="lazy" />
-      </a>
-    </figure>
-  </section>
+  <div class="poster-section container">
+    <details class="poster-disclosure" id="poster">
+      <summary>查看上半年選課指南海報</summary>
+      <figure class="poster full-poster">
+        <a href={`${base}${posters[0].src}`} target="_blank" rel="noopener noreferrer" aria-label="放大查看選課指南海報（另開新分頁）">
+          <img src={`${base}${posters[0].src}`} alt={posters[0].alt} width={posters[0].width} height={posters[0].height} loading="lazy" />
+        </a>
+      </figure>
+    </details>
+  </div>
 
   <section class="register-section" aria-labelledby="register-title">
     <div class="container register-layout">
       <div>
-        <p class="eyebrow">把學到的方法，帶回工作現場</p>
-        <h2 id="register-title">選擇場次，開始你的 AI 實作課程</h2>
-        <p>四場可複選。請至報名頁選擇場次與適用方案。</p>
+        <h2 id="register-title">選好場次了嗎？</h2>
+        <p>請至報名頁選擇場次與適用方案。</p>
         <a class="register-button" href={registrationLink} target="_blank" rel="noopener noreferrer">立即前往線上報名 →</a>
       </div>
       <div class="contact-card">
@@ -185,47 +168,127 @@ const jsonLd = {
   </aside>
 </BaseLayout>
 
+<script>
+  function revealLinkedDetails() {
+    const details = document.querySelector(':target')?.closest<HTMLDetailsElement>('details.workshop-session, details.poster-disclosure');
+    if (details) details.open = true;
+  }
+
+  revealLinkedDetails();
+  window.addEventListener('hashchange', revealLinkedDetails);
+
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    if ('IntersectionObserver' in window) {
+      const sections = document.querySelectorAll<HTMLElement>(
+        '.course-content :is(.workshop-session, .workshop-fees, .workshop-faq), #certificates, .poster-section, .register-layout',
+      );
+      const observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.setAttribute('data-workshop-entered', '');
+          observer.unobserve(target);
+        }
+      });
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    const progressBar = document.querySelector<HTMLElement>('.workshop-scroll-progress > span');
+    if (progressBar) {
+      let frame = 0;
+      function updateProgress() {
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          const root = document.documentElement;
+          const distance = root.scrollHeight - root.clientHeight;
+          const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+          progressBar!.style.transform = `scaleX(${fraction})`;
+          frame = 0;
+        });
+      }
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      document.addEventListener('toggle', updateProgress, true);
+    }
+  }
+</script>
+
 <style>
-  .workshops-hero { background: linear-gradient(135deg, var(--color-brand-soft), var(--color-white)); padding-block: 2rem 3rem; }
-  .hero-layout { display: grid; gap: 2rem; align-items: center; }
-  .back-link { display: inline-block; margin-bottom: 1.5rem; font-size: var(--text-xs); }
+  .workshop-scroll-progress { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .workshop-scroll-progress {
+      position: fixed;
+      z-index: 41;
+      inset: 0 0 auto;
+      display: block;
+      block-size: 0.2rem;
+      pointer-events: none;
+    }
+    .workshop-scroll-progress span {
+      display: block;
+      block-size: 100%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    :global([data-workshop-entered]:not(:focus-within)) { animation: workshop-enter 0.45s ease-out; }
+    .course-content :global(.workshop-session > summary::after) { transition: transform 0.22s ease; }
+    .course-content :global(.workshop-session[open] > .session-content:not(:focus-within)) { animation: workshop-enter 0.26s ease-out; }
+    @keyframes workshop-enter {
+      from { opacity: 0.68; transform: translateY(0.6rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  .workshops-hero { background: linear-gradient(135deg, var(--color-brand-soft), var(--color-white)); padding-block: 1.5rem 2rem; }
+  .hero-layout { display: grid; gap: 1.25rem; align-items: center; }
+  .back-link { display: inline-block; margin-bottom: 0.75rem; font-size: var(--text-xs); }
   .eyebrow { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; color: var(--color-accent); font-weight: 700; font-size: var(--text-sm); }
-  h1 { margin-block: 1rem; font-size: var(--text-2xl); color: var(--color-primary-dark); line-height: 1.35; }
-  h1 span { display: block; margin-top: 0.75rem; color: var(--color-accent); font-size: var(--text-xl); }
-  h2 { font-size: var(--text-2xl); color: var(--color-primary-dark); line-height: 1.4; }
+  h1 { margin-block: 0.75rem 0.5rem; font-size: var(--text-2xl); color: var(--color-primary-dark); line-height: 1.3; }
+  h2 { margin-block: 0 0.75rem; font-size: var(--text-xl); color: var(--color-primary-dark); line-height: 1.4; }
   h3 { font-size: var(--text-lg); color: var(--color-primary-dark); }
-  p { line-height: 1.8; }
-  .hero-intro { color: var(--color-ink-soft); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-  .register-button, .outline-button { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.25rem; border: 2px solid var(--color-accent); border-radius: 0.75rem; font-weight: 700; text-decoration: none; text-align: center; }
+  p { line-height: 1.65; }
+  .hero-intro { margin-block: 0 1rem; color: var(--color-ink-soft); }
+  .hero-offer { border: 1px solid var(--color-brand-tint); border-inline-start: 0.3rem solid var(--color-accent); border-radius: 0.75rem; padding: 0.75rem 1rem; background: var(--color-white); box-shadow: var(--shadow-card); }
+  .hero-offer p { margin: 0; }
+  .regular-price { color: var(--color-ink-soft); font-size: var(--text-xs); }
+  .offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; color: var(--color-accent); font-weight: 700; }
+  .offer-price strong { font-size: var(--text-2xl); line-height: 1.25; white-space: nowrap; }
+  .hero-offer .offer-note { margin-top: 0.25rem; color: var(--color-ink-soft); font-size: var(--text-xs); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1rem; }
+  .register-button, .outline-button { display: inline-flex; align-items: center; justify-content: center; padding: 0.65rem 1rem; border: 2px solid var(--color-accent); border-radius: 0.75rem; font-weight: 700; text-decoration: none; text-align: center; }
   .register-button { background: var(--color-accent); color: var(--color-white); }
   .register-button:hover { background: var(--color-accent-dark); color: var(--color-white); }
   .outline-button { background: var(--color-white); color: var(--color-accent); }
-  .early-note { color: var(--color-primary-dark); font-size: var(--text-sm); }
+  .early-note { margin-block: 0.5rem 0; color: var(--color-primary-dark); font-size: var(--text-xs); }
   .poster { margin: 0; padding: 0.75rem; background: var(--color-white); border: 1px solid var(--color-line); border-radius: 1rem; box-shadow: var(--shadow-card); }
   .poster img { display: block; width: 100%; height: auto; }
   .hero-visual { overflow: hidden; }
   .full-poster { max-width: 42rem; margin-inline: auto; }
-  .certificate-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .certificate-links { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+  .certificate-links a { padding: 0.4rem 0.75rem; border-radius: 0.5rem; background: var(--color-brand-soft); font-weight: 700; }
   .poster figcaption { padding-top: 0.75rem; text-align: center; color: var(--color-ink-soft); font-size: var(--text-xs); }
   .section-nav { border-block: 1px solid var(--color-line); background: var(--color-white); }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 1rem; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding-block: 0.5rem; }
   .nav-links a { font-size: var(--text-xs); padding: 0.4rem 0; }
-  .guide-section { padding-block: 3rem; scroll-margin-top: 6rem; }
+  .guide-section { padding-block: 1.5rem; scroll-margin-top: 6rem; }
   .guide-section > p { max-width: 54rem; }
-  .guide-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
-  .guide-card { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--color-brand-tint); border-radius: 1rem; background: var(--color-brand-soft); text-decoration: none; color: var(--color-text); }
-  .guide-card:nth-child(even) { background: var(--color-white); border-top: 4px solid var(--color-accent); }
-  .guide-card:hover { box-shadow: var(--shadow-card-hover); color: var(--color-text); }
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--color-accent); font-size: var(--text-sm); font-weight: 700; }
-  .number { font-size: var(--text-xl); color: var(--color-primary); }
-  .guide-date { font-size: var(--text-sm); font-weight: 700; }
-  .guide-card h3 { margin: 0; }
-  .audience { color: var(--color-ink-soft); }
-  .card-link { margin-top: auto; font-weight: 700; color: var(--color-primary); }
-  .course-content { padding-bottom: 3rem; }
-  .course-content :global(.workshop-session), .course-content :global(.workshop-fees), .course-content :global(.workshop-faq) { margin-bottom: 2rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 1rem; scroll-margin-top: 6rem; }
-  .course-content :global(.workshop-session > h2), .course-content :global(.workshop-fees > h2), .course-content :global(.workshop-faq > h2) { margin-top: 0; color: var(--color-primary-dark); font-size: var(--text-xl); }
+  .course-content { padding-block: 1.5rem 0; }
+  .course-content :global(.workshop-guide) { margin-bottom: 1.5rem; scroll-margin-top: 6rem; }
+  .course-content :global(.workshop-guide > h2) { margin: 0; }
+  .course-content :global(.workshop-guide > p) { margin-block: 0.5rem 1rem; }
+  .course-content :global(.workshop-session), .poster-disclosure { border: 1px solid var(--color-brand-tint); border-radius: 0.75rem; background: var(--color-brand-soft); scroll-margin-top: 6rem; }
+  .course-content :global(.workshop-session + .workshop-session) { margin-top: 0.625rem; }
+  .course-content :global(.workshop-session > summary) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.65rem; padding: 0.75rem 1rem; cursor: pointer; list-style: none; }
+  .course-content :global(.workshop-session > summary::-webkit-details-marker) { display: none; }
+  .course-content :global(.workshop-session > summary::after) { content: ''; border: solid var(--color-accent); border-width: 0 0.15rem 0.15rem 0; inline-size: 0.55rem; block-size: 0.55rem; transform: rotate(45deg); }
+  .course-content :global(.workshop-session[open] > summary::after) { transform: rotate(225deg); }
+  .course-content :global(.session-number) { display: grid; place-items: center; min-inline-size: 2rem; min-block-size: 2rem; border-radius: 0.4rem; background: var(--color-brand-tint); color: var(--color-primary-dark); font-weight: 700; }
+  .course-content :global(.session-label) { display: grid; color: var(--color-ink-soft); font-size: var(--text-xs); line-height: 1.45; }
+  .course-content :global(.session-label strong) { color: var(--color-primary-dark); font-size: var(--text-base); }
+  .course-content :global(.session-content) { border-top: 1px solid var(--color-brand-tint); padding: 0.75rem 1rem 1rem; border-radius: 0 0 0.75rem 0.75rem; background: var(--color-white); }
+  .course-content :global(.session-content > p:first-child) { margin-top: 0; }
+  .course-content :global(.workshop-fees), .course-content :global(.workshop-faq) { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--color-line); border-radius: 1rem; scroll-margin-top: 6rem; }
+  .course-content :global(.workshop-fees > h2), .course-content :global(.workshop-faq > h2) { margin-top: 0; color: var(--color-primary-dark); font-size: var(--text-xl); }
   .course-content :global(.faq-list) { display: grid; gap: 0.75rem; }
   .course-content :global(.faq-list details) { border: 1px solid var(--color-line); border-radius: 0.75rem; background: var(--color-white); }
   .course-content :global(.faq-list details[open]) { background: var(--color-brand-soft); }
@@ -237,20 +300,25 @@ const jsonLd = {
   .course-content :global(.faq-bonus h3) { margin: 0 0 0.5rem; font-size: var(--text-base); }
   .course-content :global(.faq-bonus p) { padding: 0; }
   .course-content :global(.faq-bonus ol) { padding-inline-start: 1.5rem; }
-  .course-content :global(h3) { margin-top: 2rem; font-size: var(--text-lg); color: var(--color-accent); }
-  .course-content :global(p), .course-content :global(li) { line-height: 1.8; }
+  .course-content :global(h3) { margin-block: 1.25rem 0.5rem; font-size: var(--text-lg); color: var(--color-accent); }
+  .course-content :global(p), .course-content :global(li) { line-height: 1.65; }
   .course-content :global(.course-grid) { display: grid; gap: 1rem; }
-  .course-content :global(.course-card) { padding: 1.25rem; background: var(--color-brand-soft); border-radius: 0.75rem; min-width: 0; }
-  .course-content :global(h4) { font-size: var(--text-lg); color: var(--color-primary-dark); margin: 0 0 1rem; line-height: 1.5; }
+  .course-content :global(.course-card) { padding: 1rem; background: var(--color-brand-soft); border-radius: 0.75rem; min-width: 0; }
+  .course-content :global(h4) { font-size: var(--text-base); color: var(--color-primary-dark); margin: 0 0 0.5rem; line-height: 1.45; }
+  .course-content :global(.course-card p) { margin-block: 0.5rem; }
   .course-content :global(.course-card p:last-child) { margin-bottom: 0; }
   .course-content :global(.course-card strong) { color: var(--color-primary-dark); }
   .course-content :global(.workshop-fees) { background: var(--color-brand-soft); }
-  .course-content :global(.fee-table) { overflow-x: auto; border-radius: 0.75rem; background: var(--color-white); margin-block: 1.5rem; }
-  .course-content :global(table) { width: 100%; border-collapse: collapse; min-width: 48rem; font-size: var(--text-base); }
-  .course-content :global(th), .course-content :global(td) { padding: 1rem; text-align: left; border-bottom: 1px solid var(--color-line); }
-  .course-content :global(th) { color: var(--color-white); background: var(--color-primary-dark); }
-  .course-content :global(td:nth-child(3)) { font-weight: 700; color: var(--color-accent); background: var(--color-brand-soft); }
-  .register-section { padding-block: 3rem; background: var(--color-brand-soft); }
+  .course-content :global(.fee-table) { overflow-x: auto; border-radius: 0.75rem; background: var(--color-white); margin-block: 1rem; }
+  .course-content :global(.fee-table table) { width: 100%; border-collapse: collapse; font-size: var(--text-xs); line-height: 1.4; }
+  .course-content :global(.fee-table th), .course-content :global(.fee-table td) { padding: 0.65rem 0.5rem; text-align: center; border-bottom: 1px solid var(--color-line); }
+  .course-content :global(.fee-table thead) { color: var(--color-white); background: var(--color-primary-dark); }
+  .course-content :global(.fee-table tbody th) { color: var(--color-primary-dark); }
+  .course-content :global(.early-fee) { font-weight: 700; color: var(--color-accent); background: var(--color-brand-soft); }
+  .poster-section { padding-block: 0.5rem 1.5rem; }
+  .poster-disclosure summary { padding: 0.75rem 1rem; color: var(--color-primary-dark); font-weight: 700; cursor: pointer; }
+  .poster-disclosure .full-poster { margin: 0.5rem auto 1rem; width: calc(100% - 2rem); }
+  .register-section { padding-block: 1.5rem; background: var(--color-brand-soft); }
   .register-layout { display: grid; gap: 2rem; align-items: center; }
   .contact-card { padding: 1.5rem; background: var(--color-white); border-radius: 1rem; border: 1px solid var(--color-line); }
   .contact-card a { display: block; margin-block: 0.5rem; overflow-wrap: anywhere; }
@@ -281,13 +349,13 @@ const jsonLd = {
     }
   }
   @media (min-width: 768px) {
-    .certificate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .guide-grid, .course-content :global(.course-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .course-content :global(.workshop-session), .course-content :global(.workshop-fees), .course-content :global(.workshop-faq) { padding: 2rem; }
+    .course-content :global(.course-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .course-content :global(.workshop-fees), .course-content :global(.workshop-faq) { padding: 1.5rem; }
+    .course-content :global(.workshop-session > summary), .course-content :global(.session-content) { padding: 1rem 1.25rem; }
   }
   @media (min-width: 1024px) {
     .hero-layout { grid-template-columns: 1.2fr 0.8fr; gap: 3rem; }
     .register-layout { grid-template-columns: 1.2fr 0.8fr; }
-    .workshops-hero { padding-block: 3rem; }
+    .workshops-hero { padding-block: 2rem; }
   }
 </style>
