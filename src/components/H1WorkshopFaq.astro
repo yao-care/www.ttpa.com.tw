@@ -1,0 +1,25 @@
+---
+import { bonusLessons, faq } from '../config/h1-workshop-faq';
+---
+
+<section class="workshop-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">常見問題（FAQ）</h2>
+  <div class="faq-list">
+    {faq.map(({ question, answer, bonus }, index) => (
+      <details>
+        <summary>Q{index + 1}：{question}</summary>
+        <p>A：{answer}</p>
+        {bonus && (
+          <div class="faq-bonus">
+            <h3>{bonusLessons.heading}</h3>
+            <p>{bonusLessons.duration}</p>
+            <ol>
+              {bonusLessons.titles.map((title) => <li>{title}</li>)}
+            </ol>
+            <p>{bonusLessons.extra}</p>
+          </div>
+        )}
+      </details>
+    ))}
+  </div>
+</section>
