@@ -134,7 +134,7 @@ const homeSubpages = [
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#mission">認識協會理念</a>
-        <a class="btn btn-outline" href="#services">服務項目</a>
+        <a class="btn btn-outline" href="#recent-activities">查看近期活動</a>
       </div>
     </div>
   </section>
@@ -182,7 +182,7 @@ const homeSubpages = [
     </div>
   </section>
 
-  <section class="gallery" aria-labelledby="activity-title">
+  <section class="gallery" id="recent-activities" aria-labelledby="activity-title">
     <div class="container">
       <p class="section-eyebrow section-eyebrow-centered">LATEST ACTIONS</p>
       <h2 id="activity-title">近期活動與成果</h2>
@@ -530,6 +530,7 @@ const homeSubpages = [
 
   /* Activities and results */
   .gallery {
+    scroll-margin-top: 5.5rem;
     background: var(--color-white);
   }
 
