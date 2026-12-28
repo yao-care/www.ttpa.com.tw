@@ -1,14 +1,5 @@
 ---
-// 全站共用頂部導覽。
-// 決定（用戶已拍板，見交辦說明與 .source/_ia-plan.md § 3、決定項 9）：
-//   主要項目放進 header，活動成果整合至活動報名專區，降低頂層導覽密度；
-//   活動報名專區／線上教學資料庫／首頁 用下拉（<details>）收納子頁；少量原生 JS
-//   負責互斥開啟、離開收合與鍵盤操作，避免下拉選單彼此重疊。
-// 路由對照：逐條取自 .source/_ia-plan.md § 1 路由對照表，一頁不漏、不擅自加頁。
-// ⚠ 有 base 子路徑：每一條連結都經 base 組合，不硬編 /xxx。
-// 2026-07-29 依協會正式回覆移除「主題專欄」（.source/_questions-for-ttpa.md A10：內容過於
-// 老舊，協會要求先移除，未來再行更新），對應頁面 src/pages/columns/index.astro 已一併刪除；
-// 另將章程頁的導覽標籤改為協會定案的正式名稱「組織章程」（A9，網址 /charter/ 不變）。
+// 全站共用導覽，依訪客任務分組；既有路由與錨點保留。
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -17,17 +8,13 @@ interface NavChild {
   label: string;
   href: string;
 }
-interface NavItem {
-  label: string;
-  href: string;
-  children?: NavChild[];
-}
+type NavItem = NavChild | { label: string; children: NavChild[] };
 
 const nav: NavItem[] = [
   {
-    label: '首頁',
-    href: base,
+    label: '認識協會',
     children: [
+      { label: '協會理念', href: `${base}#mission` },
       { label: '理事長的話', href: `${base}chairman/` },
       { label: '組織章程', href: `${base}charter/` },
       { label: '聯絡我們', href: `${base}contact/` },
@@ -35,34 +22,39 @@ const nav: NavItem[] = [
     ],
   },
   { label: '最新消息', href: `${base}news/` },
-  { label: '加入會員', href: `${base}membership/` },
   {
-    label: '活動報名專區',
-    href: `${base}events/`,
+    label: '活動與報名',
     children: [
+      { label: '活動報名專區總覽', href: `${base}events/` },
       { label: 'AI醫藥科技媒合平台', href: `${base}events/ai-pharma-tech-matching/` },
       { label: '活動成果', href: `${base}results/` },
     ],
   },
   {
-    label: '線上教學資料庫',
-    href: `${base}courses/`,
+    label: '學習資源',
     children: [
-      { label: '線上課程區', href: `${base}courses/#online-courses` },
-      { label: '線上教材區', href: `${base}courses/#teaching-materials` },
+      { label: 'AI 階段式培訓', href: `${base}ai-training/` },
+      { label: '線上課程與回放', href: `${base}courses/#online-courses` },
+      { label: '線上教材', href: `${base}courses/#teaching-materials` },
     ],
   },
-  { label: '協同推廣', href: `${base}co-promotion/` },
-  { label: '合作夥伴', href: `${base}links/` },
-  { label: '免責聲明', href: `${base}disclaimer/` },
+  {
+    label: '合作夥伴',
+    children: [
+      { label: '合作夥伴總覽', href: `${base}links/` },
+      { label: '合作單位', href: `${base}links/#organizations` },
+      { label: '講師群', href: `${base}links/#faculty` },
+      { label: '友會活動與資源', href: `${base}co-promotion/` },
+    ],
+  },
 ];
 ---
 
 <header class="site-header">
   <div class="header-inner container">
-    <a class="logo-link" href={base}>
-      <img src={`${base}logo.png`} alt="臺灣遠距藥事照護協會 TTPA" width="48" height="28" />
-      <span class="site-title">臺灣遠距藥事照護協會</span>
+    <a class="logo-link" href={base} aria-label="臺灣遠距藥事照護協會首頁">
+      <img src={`${base}logo.png`} alt="" width="48" height="28" />
+      <span class="site-title"><span>臺灣遠距</span><span>藥事照護協會</span></span>
     </a>
 
     <button class="nav-toggle-label" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主選單">
@@ -75,16 +67,11 @@ const nav: NavItem[] = [
       <ul>
         {
           nav.map((item) =>
-            item.children ? (
+            'children' in item ? (
               <li class="has-children">
                 <details>
                   <summary>{item.label}</summary>
                   <ul class="submenu">
-                    {/* 父層是 <summary> 不是連結，總覽頁若不放進下拉就變成沒有入口的孤兒頁
-                        （2026-07-28 獨立複驗抓到 /courses/ 全站無路徑可達）。 */}
-                    <li>
-                      <a href={item.href}>{item.label === '首頁' ? '首頁' : `${item.label}總覽`}</a>
-                    </li>
                     {item.children.map((child) => (
                       <li>
                         <a href={child.href}>{child.label}</a>
@@ -102,6 +89,7 @@ const nav: NavItem[] = [
         }
       </ul>
     </nav>
+    <a class="membership-link" href={`${base}membership/`}>加入會員</a>
   </div>
 </header>
 
@@ -110,7 +98,7 @@ const nav: NavItem[] = [
   const menuButton = header?.querySelector<HTMLButtonElement>('.nav-toggle-label');
   const navigation = header?.querySelector<HTMLElement>('.site-nav');
   const dropdowns = Array.from(header?.querySelectorAll<HTMLDetailsElement>('.has-children > details') ?? []);
-  const desktopLayout = window.matchMedia('(min-width: 1280px)');
+  const desktopLayout = window.matchMedia('(min-width: 1024px)');
   const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const closeTimers = new WeakMap<HTMLDetailsElement, number>();
 
@@ -196,9 +184,14 @@ const nav: NavItem[] = [
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      closeDropdowns();
-      setMobileNavigation(false);
-      menuButton?.focus();
+      if (!desktopLayout.matches && navigation?.classList.contains('is-open')) {
+        setMobileNavigation(false);
+        menuButton?.focus();
+      } else {
+        const activeDropdown = dropdowns.find((dropdown) => dropdown.open && dropdown.contains(document.activeElement));
+        closeDropdowns();
+        activeDropdown?.querySelector('summary')?.focus();
+      }
     }
   });
 
@@ -224,6 +217,7 @@ const nav: NavItem[] = [
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+    column-gap: 0.5rem;
     min-height: var(--site-header-height);
     padding-block: 0.45rem;
   }
@@ -231,35 +225,66 @@ const nav: NavItem[] = [
   .logo-link {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.4rem;
     text-decoration: none;
     color: var(--color-primary-dark);
   }
 
   .logo-link img {
-    width: 2.75rem;
+    flex: none;
+    width: 2.15rem;
     height: auto;
   }
 
   .site-title {
-    font-size: var(--text-base);
+    font-size: var(--text-xs);
     font-weight: 800;
     color: var(--color-primary-dark);
     letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .site-title > span {
+    display: inline-block;
+    max-inline-size: 100%;
   }
 
   .nav-toggle-label {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    width: 2.25rem;
-    height: 2.25rem;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0.5rem;
     cursor: pointer;
     justify-content: center;
     border: 0;
     border-radius: 0.75rem;
     background: var(--color-brand-soft);
+  }
+
+  .membership-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-height: 2.75rem;
+    padding-inline: 0.65rem;
+    border-radius: 0.7rem;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .membership-link:hover {
+    background: var(--color-accent-dark);
+    color: var(--color-white);
   }
 
   .nav-toggle-label .bar {
@@ -273,6 +298,8 @@ const nav: NavItem[] = [
     display: none;
     width: 100%;
     order: 3;
+    max-height: calc(100dvh - var(--site-header-height) - 1.25rem);
+    overflow-y: auto;
     margin-top: 0.65rem;
     padding: 0.5rem 0.75rem 0.75rem;
     border-radius: 1rem;
@@ -353,8 +380,7 @@ const nav: NavItem[] = [
     color: var(--color-ink-soft);
   }
 
-  /* 寬桌面才顯示完整橫向選單，避免中型螢幕硬塞所有導覽項目。 */
-  @media (min-width: 1280px) {
+  @media (min-width: 1024px) {
     .nav-toggle-label {
       display: none;
     }
@@ -363,6 +389,8 @@ const nav: NavItem[] = [
       display: block;
       width: auto;
       order: 0;
+      max-height: none;
+      overflow: visible;
       margin-top: 0;
       padding: 0;
       border-radius: 0;
@@ -375,6 +403,17 @@ const nav: NavItem[] = [
       gap: clamp(0.1rem, 0.3vw, 0.35rem);
       margin: 0;
     }
+
+    .logo-link {
+      flex: none;
+      gap: 0.7rem;
+    }
+
+    .logo-link img { width: 2.75rem; }
+
+    .site-title { font-size: var(--text-base); }
+
+    .membership-link { padding-inline: 1rem; }
 
     .site-nav > ul > li {
       border-top: none;
@@ -410,6 +449,11 @@ const nav: NavItem[] = [
       margin: 0;
       padding: 0.55rem;
       z-index: 50;
+    }
+
+    .has-children:nth-last-child(-n + 2) details[open] .submenu {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
     }
 
     .submenu li + li {
