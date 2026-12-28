@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
       <img src={`${base}logo.png`} alt="臺灣遠距藥事照護協會 TTPA" width="56" height="33" />
@@ -37,6 +37,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         <li><a href={`${base}membership/`}>加入會員</a></li>
         <li><a href={`${base}news/`}>最新消息</a></li>
         <li><a href={`${base}results/`}>活動成果</a></li>
+        <li><a href={`${base}links/#open-staff`}>工作人員專區</a></li>
       </ul>
     </div>
   </div>

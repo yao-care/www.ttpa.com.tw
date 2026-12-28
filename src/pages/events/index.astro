@@ -1,6 +1,6 @@
 ---
 // 活動報名專區列表頁。內容對照 .source/20-events-index.md，逐字轉錄。
-// 上半部：4 場現行活動（對應 src/content/events 4 篇集合項目，卡片列出）。
+// 集合的活動依報名狀態分區，保留既有詳情網址。
 // 下半部：只存在於索引頁、沒有獨立子頁的 7 則舊公告，依用戶拍板（不開獨立網址），
 // 以內文區塊照抄呈現於本頁下方（見 .source/20-events-index.md:75-134 與 177-461）。
 // 2026-07-28 獨立驗收（.source/_final-audit.md P0-2／P1）指出：
@@ -21,21 +21,28 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 const imageSrc = (path?: string) =>
   path ? (/^https?:\/\//.test(path) ? path : `${base}${path}`) : undefined;
 
-const allEvents = await getCollection('events');
-// 依原站導覽列順序排列（.source/20-events-index.md 導覽列列出順序）
-const order = [
-  '2027-02-20-clinical-ai-workshop',
-  '2027-h1-ai-workshops',
-  '2027-ai-care-forum',
-  'ai-workshop-hung-en-hospital',
-  'ai-pharma-tech-matching',
-  'ai-workshop-taichung-tzuchi',
-  'yuanrung-hospital-seminar',
-  'asia-university-hospital',
+const workshopEntries = new Map([
+  ['2027-h1-ai-workshops', { label: '系列總覽', action: '比較四場課程', priority: 0 }],
+  ['2027-02-20-clinical-ai-workshop', { label: '單場報名', action: '查看第 1 場報名資訊', priority: 1 }],
+]);
+const events = await getCollection('events');
+const isPast = (status = '') => /結束|已完成|已舉行|已取消/.test(status);
+const isOpen = (status = '') =>
+  !isPast(status) &&
+  !/截止|額滿|暫停|尚未開放/.test(status) &&
+  /報名中|開放報名|熱烈報名|招生中|熱烈招生|招募中|熱烈招募/.test(status);
+const eventDate = (event: (typeof events)[number]) => event.data.date?.getTime() ?? 0;
+const openEvents = events.filter(({ data }) => isOpen(data.status)).sort((a, b) =>
+  (workshopEntries.get(a.id)?.priority ?? 2) - (workshopEntries.get(b.id)?.priority ?? 2) ||
+  (eventDate(a) || Number.MAX_SAFE_INTEGER) - (eventDate(b) || Number.MAX_SAFE_INTEGER)
+);
+const otherEvents = events.filter(({ data }) => !isOpen(data.status) && !isPast(data.status));
+const pastEvents = events.filter(({ data }) => isPast(data.status)).sort((a, b) => eventDate(b) - eventDate(a));
+const groups = [
+  { id: 'registration-open', title: '報名中', intro: '查看目前開放報名的課程與活動。', items: openEvents },
+  { id: 'other-events', title: '近期活動資訊', intro: '請查看各活動的最新狀態與公告。', items: otherEvents },
+  { id: 'past-events', title: '過往活動', intro: '瀏覽過往場次或前往活動成果。', items: pastEvents },
 ];
-const events = order
-  .map((slug) => allEvents.find((e) => e.id === slug))
-  .filter((e): e is NonNullable<typeof e> => Boolean(e));
 ---
 
 <BaseLayout
@@ -48,57 +55,80 @@ const events = order
       {/* 本句為介面導言（UI chrome），非逐字取自 .source 的協會文案——2026-07-28 獨立驗收
           （.source/_final-audit.md P5）已確認記錄：這是刻意允許的頁面說明句，僅描述本頁功能，
           未主張任何具體事實，不屬內容忠實度範圍。 */}
-      <p class="lede">以下為目前開放報名或近期舉辦之活動資訊。</p>
+      <p class="lede">查詢開放報名的課程與活動，也可回顧過往場次。</p>
+      <nav class="event-jumps" aria-label="活動報名專區導覽">
+        <a href="#registration-open">查看報名中活動</a>
+        <a href="#past-events">查看過往活動</a>
+      </nav>
     </div>
   </section>
 
-  <section class="events-list">
-    <div class="container">
-      <AiTrainingEntry />
-      <div class="events-grid">
-        {
-          events.map((event) => (
-            <a class:list={['event-card', { 'event-card-poster': event.id === 'ai-workshop-hung-en-hospital' || event.data.posters?.some((poster) => poster.src === event.data.image) }]} href={`${base}events/${event.id}/`}>
-              {event.data.image && (
-                <img src={imageSrc(event.data.image)} alt={event.data.title} loading="lazy" width="320" height="200" />
-              )}
-              <div class="event-card-body">
-                <div class="event-card-top">
-                  {event.data.category && <span class="event-category">{event.data.category}</span>}
-                  <StatusBadge status={event.data.status} />
-                </div>
-                <h3>{event.data.title}</h3>
-                {event.data.subtitle && <p class="event-subtitle">{event.data.subtitle}</p>}
-                <p class="event-summary">{event.data.summary}</p>
-                <dl class="event-meta">
-                  <div>
-                    <dt>日期</dt>
-                    <dd>{event.data.dateLabel}</dd>
-                  </div>
-                  {event.data.location && (
-                    <div>
-                      <dt>地點</dt>
-                      <dd>{event.data.location}</dd>
-                    </div>
+  {groups.filter((group) => group.id !== 'other-events' || group.items.length > 0).map((group) => (
+    <section
+      id={group.id}
+      class:list={['events-list', { 'past-events': group.id === 'past-events' }]}
+      aria-labelledby={`${group.id}-title`}
+    >
+      <div class="container">
+        <h2 id={`${group.id}-title`}>{group.title}</h2>
+        <p class="section-lede">
+          {group.intro}
+          {group.id === 'past-events' && <> <a href={`${base}results/`}>查看活動成果</a> · <a href="#archive">舊公告存檔</a></>}
+        </p>
+        {group.id === 'registration-open' && <AiTrainingEntry />}
+        {group.items.length === 0 ? (
+          <p>{group.id === 'registration-open' ? '目前沒有開放報名的活動。' : '目前沒有過往活動卡片。'}</p>
+        ) : (
+          <div class="events-grid">
+            {group.items.map((event) => {
+              const workshop = workshopEntries.get(event.id);
+              return (
+                <a class:list={['event-card', { 'event-card-poster': event.id === 'ai-workshop-hung-en-hospital' || event.data.posters?.some((poster) => poster.src === event.data.image) }]} href={`${base}events/${event.id}/`}>
+                  {event.data.image && (
+                    <img src={imageSrc(event.data.image)} alt="" loading="lazy" width="320" height="200" />
                   )}
-                </dl>
-                <span class="cta">查看詳情 →</span>
-              </div>
-            </a>
-          ))
-        }
+                  <div class="event-card-body">
+                    <div class="event-card-top">
+                      {workshop && <span class="event-category event-entry-type">{workshop.label}</span>}
+                      {event.data.category && <span class="event-category">{event.data.category}</span>}
+                      <StatusBadge status={event.data.status} />
+                    </div>
+                    <h3>{event.data.title}</h3>
+                    {event.data.subtitle && <p class="event-subtitle">{event.data.subtitle}</p>}
+                    <p class="event-summary">{event.data.summary}</p>
+                    <dl class="event-meta">
+                      <div>
+                        <dt>日期</dt>
+                        <dd>{event.data.dateLabel}</dd>
+                      </div>
+                      {event.data.location && (
+                        <div>
+                          <dt>地點</dt>
+                          <dd>{event.data.location}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    <span class="cta">
+                      {group.id === 'past-events' ? '查看活動紀錄' : workshop?.action ?? '查看活動詳情'} <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
-  <section class="archive">
+  <section class="archive" id="archive" aria-labelledby="archive-title">
     <div class="container">
       <p class="archive-kicker">ACTIVITY ARCHIVE</p>
-      <h2>過往活動公告存檔</h2>
+      <h2 id="archive-title">過往活動公告存檔</h2>
       {/* 對照 .source/20-events-index.md:75-134、177-461。
           2026-08-09：原本這段檔案對照寫在下方 <p> 裡會輸出到公開頁面，已移入註解。 */}
       <p class="section-lede">
-        以下 7 則為原站「活動報名專區」索引頁內文中的舊活動公告，原站從未為其開設獨立子頁；點按任一標題即可展開完整公告與原始連結。
+        點按標題可展開原始公告。活動已結束，原報名連結僅供查閱。
       </p>
 
       <article class="archive-item">
@@ -348,8 +378,34 @@ const events = order
     max-width: 42rem;
   }
 
+  .event-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .event-jumps a {
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
   .events-list {
     padding-block: clamp(2rem, 6vw, 3rem);
+  }
+
+  .events-list, .archive {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .events-list h2 {
+    color: var(--color-primary);
+    margin-block: 0 0.5rem;
+  }
+
+  .past-events {
+    background: var(--color-bg-light);
+    border-top: 1px solid var(--color-line);
   }
 
   .events-grid {
@@ -416,6 +472,12 @@ const events = order
     background: var(--color-brand-tint);
     color: var(--color-primary-dark);
     font-size: var(--text-xs);
+  }
+
+  .event-entry-type {
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-weight: 700;
   }
 
   .event-card h3 {
