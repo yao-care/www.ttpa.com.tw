@@ -24,6 +24,7 @@ sourceSlug: "2027-h1-ai-workshops"
 <section class="workshop-guide" id="guide" aria-labelledby="guide-title">
   <h2 id="guide-title">四場工作坊，依需求選課</h2>
   <p>每場兩天、可複選。展開場次查看完整課綱與講師。</p>
+  <p>還不確定該從哪個階段開始？先<a href="/ai-training/">了解醫療人員 AI 階段式培訓</a>，比較入門、初階與進階的差異。</p>
 
 <details class="workshop-session" id="clinical" name="h1-workshop-sessions">
 <summary>
