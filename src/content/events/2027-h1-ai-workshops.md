@@ -84,7 +84,7 @@ sourceSlug: "2027-h1-ai-workshops"
 </article>
 <article class="course-card">
 
-#### 醫療 AI 工作流優化實作應用
+#### 玩轉 NotebookLM
 
 **講師｜黃品叡**
 
